@@ -837,8 +837,7 @@
                     <p class="text-sm font-bold text-amber-700 dark:text-amber-300">Versione di prova: i dati restano solo su questo dispositivo (localStorage, chiave orto_mansionario_v1) finché non esiste una tabella cloud. Nessuna sincronizzazione con altri dispositivi.</p>
                     <p class="text-base text-slate-600 dark:text-slate-300"><b>Regola ritardi:</b> un'attività non si può rimandare se è già fatta, se è critica per la salute delle piante, se un'attività che dipende da lei è programmata in un giorno uguale o precedente al nuovo giorno (viene indicato quale attività blocca), o se il ritardo uscirebbe dalla settimana (domenica + ritardo). Altrimenti il giorno si sposta e l'attività resta segnata come rimandata.</p>
                     <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="mans-nome" placeholder="Nome attività" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                        <input type="number" id="mans-durata" placeholder="Durata (minuti)" min="5" step="5" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="mans-nome" placeholder="Nome attività" class="col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
                         <select id="mans-assegnato" aria-label="Assegnata a" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="Gabbo">Gabbo</option><option value="Aspe">Aspe</option><option value="Tom">Tom</option><option value="Zanna">Zanna</option></select>
                         <select id="mans-giorno" aria-label="Giorno" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="0">Lunedì</option><option value="1">Martedì</option><option value="2">Mercoledì</option><option value="3">Giovedì</option><option value="4">Venerdì</option><option value="5">Sabato</option><option value="6">Domenica</option></select>
                         <select id="mans-categoria" aria-label="Categoria" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="semina">semina</option><option value="trapianto">trapianto</option><option value="cura piante">cura piante</option><option value="preparati naturali">preparati naturali</option><option value="raccolto">raccolto</option><option value="pulizia/manutenzione">pulizia/manutenzione</option><option value="organizzazione">organizzazione</option></select>
@@ -6507,17 +6506,17 @@
             return out;
         }
         function mans_carico(lista) {
-            const r = {}; MANS_MEMBRI.forEach(function(m){ r[m] = {minuti:0, n:0}; });
-            lista.forEach(function(a){ if (!r[a.assegnato]) r[a.assegnato] = {minuti:0, n:0}; r[a.assegnato].minuti += (Number(a.durata) || 0); r[a.assegnato].n += 1; });
+            const r = {}; MANS_MEMBRI.forEach(function(m){ r[m] = {n:0}; });
+            lista.forEach(function(a){ if (!r[a.assegnato]) r[a.assegnato] = {n:0}; r[a.assegnato].n += 1; });
             return r;
         }
         function mans_distribuisciPuro(lista) {
             const copia = JSON.parse(JSON.stringify(lista));
             const tot = {}; MANS_MEMBRI.forEach(function(m){ tot[m] = 0; });
-            copia.filter(function(a){ return a.stato === 'fatta'; }).forEach(function(a){ tot[a.assegnato] = (tot[a.assegnato] || 0) + (Number(a.durata) || 0); });
+            copia.filter(function(a){ return a.stato === 'fatta'; }).forEach(function(a){ tot[a.assegnato] = (tot[a.assegnato] || 0) + 1; });
             mans_ordineTopologico(copia).filter(function(a){ return a.stato !== 'fatta'; }).forEach(function(a){
                 let best = MANS_MEMBRI[0]; MANS_MEMBRI.forEach(function(m){ if (tot[m] < tot[best]) best = m; });
-                a.assegnato = best; tot[best] += (Number(a.durata) || 0);
+                a.assegnato = best; tot[best] += 1;
             });
             for (let iter = 0; iter < 10; iter++) {
                 let cambiato = false;
@@ -6542,11 +6541,11 @@
             if (sel) sel.innerHTML = lista.map(function(a){ return '<option value="' + mans_esc(a.id) + '">' + mans_esc(a.nome) + ' (' + MANS_GIORNI[a.giorno] + ')</option>'; }).join('');
             const carico = mans_carico(lista);
             const ce = document.getElementById('mans-carico');
-            if (ce) ce.innerHTML = '<b>Carico per membro:</b> ' + MANS_MEMBRI.map(function(m){ return mans_esc(m) + ': ' + carico[m].minuti + ' min, ' + carico[m].n + ' attività'; }).join(' · ');
+            if (ce) ce.innerHTML = '<b>Carico per membro:</b> ' + MANS_MEMBRI.map(function(m){ return mans_esc(m) + ': ' + carico[m].n + ' attività'; }).join(' · ');
             const sw = document.getElementById('mans-settimana');
             if (sw) sw.innerHTML = MANS_GIORNI_LUNGHI.map(function(g, gi){
                 const att = lista.filter(function(a){ return a.giorno === gi; });
-                return '<div class="border dark:border-slate-600 rounded-xl p-3"><b>' + g + '</b>' + (att.length ? att.map(function(a){ return '<div class="text-base">• ' + mans_esc(a.nome) + ' — ' + mans_esc(a.assegnato) + ', ' + a.durata + ' min, ' + mans_esc(a.stato) + (a.critico ? ' 🌿 critico' : '') + (a.nota ? ' — ' + mans_esc(a.nota) : '') + '</div>'; }).join('') : '<div class="text-base text-slate-400">Nessuna attività</div>') + '</div>';
+                return '<div class="border dark:border-slate-600 rounded-xl p-3"><b>' + g + '</b>' + (att.length ? att.map(function(a){ return '<div class="text-base">• ' + mans_esc(a.nome) + ' — ' + mans_esc(a.assegnato) + ', ' + mans_esc(a.stato) + (a.critico ? ' 🌿 critico' : '') + (a.nota ? ' — ' + mans_esc(a.nota) : '') + '</div>'; }).join('') : '<div class="text-base text-slate-400">Nessuna attività</div>') + '</div>';
             }).join('');
             const gg = document.getElementById('mans-gantt');
             if (gg) gg.innerHTML = lista.map(function(a){
@@ -6556,7 +6555,7 @@
             const le = document.getElementById('mans-lista');
             if (le) le.innerHTML = lista.map(function(a){
                 const deps = (a.dipendenze || []).map(function(d){ const t = mans_trova(lista, d); return t ? t.nome : d; }).join(', ') || 'nessuna';
-                return '<div class="border dark:border-slate-600 rounded-xl p-3 space-y-2"><div class="font-bold">' + mans_esc(a.nome) + ' <span class="font-normal text-slate-500">(' + mans_esc(a.categoria) + ', ' + a.durata + ' min, ' + MANS_GIORNI_LUNGHI[a.giorno] + (a.critico ? ', 🌿 critico' : '') + ')</span></div>'
+                return '<div class="border dark:border-slate-600 rounded-xl p-3 space-y-2"><div class="font-bold">' + mans_esc(a.nome) + ' <span class="font-normal text-slate-500">(' + mans_esc(a.categoria) + ', ' + MANS_GIORNI_LUNGHI[a.giorno] + (a.critico ? ', 🌿 critico' : '') + ')</span></div>'
                 + '<div class="text-sm text-slate-500">Dipende da: ' + mans_esc(deps) + (a.nota ? ' — ' + mans_esc(a.nota) : '') + '</div>'
                 + '<div class="flex gap-2 flex-wrap text-base"><select aria-label="Assegnata a" onchange="mans_cambia(\'' + a.id + '\',\'assegnato\',this.value)">' + MANS_MEMBRI.map(function(m){ return '<option value="' + m + '"' + (m === a.assegnato ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>'
                 + '<select aria-label="Stato attività" onchange="mans_cambia(\'' + a.id + '\',\'stato\',this.value)">' + ['da fare','in corso','fatta','rimandata'].map(function(st){ return '<option value="' + st + '"' + (st === a.stato ? ' selected' : '') + '>' + st + '</option>'; }).join('') + '</select>'
@@ -6567,11 +6566,10 @@
         }
         function mans_aggiungi() {
             const nome = (document.getElementById('mans-nome').value || '').trim();
-            const durata = Number(document.getElementById('mans-durata').value);
-            if (!nome || !(durata > 0)) { mans_msg('Inserisci nome e durata valida.'); return; }
+            if (!nome) { mans_msg('Inserisci il nome dell\'attività.'); return; }
             const lista = mans_carica();
             const deps = Array.prototype.slice.call(document.getElementById('mans-dip').selectedOptions || []).map(function(o){ return o.value; }).filter(function(d){ return mans_trova(lista, d); });
-            lista.push({id:'m' + Date.now(), nome:nome, categoria:document.getElementById('mans-categoria').value, durata:durata, assegnato:document.getElementById('mans-assegnato').value, giorno:Number(document.getElementById('mans-giorno').value), stato:'da fare', critico:!!document.getElementById('mans-critico').checked, dipendenze:deps, nota:''});
+            lista.push({id:'m' + Date.now(), nome:nome, categoria:document.getElementById('mans-categoria').value, assegnato:document.getElementById('mans-assegnato').value, giorno:Number(document.getElementById('mans-giorno').value), stato:'da fare', critico:!!document.getElementById('mans-critico').checked, dipendenze:deps, nota:''});
             mans_salva(lista); document.getElementById('mans-nome').value = ''; mans_msg('Attività aggiunta.'); mans_render();
         }
         function mans_cambia(id, campo, valore) { const lista = mans_carica(); const a = mans_trova(lista, id); if (!a) return; if (campo === 'assegnato') a.assegnato = valore; if (campo === 'stato') { a.stato = valore; if (valore !== 'rimandata') a.nota = ''; } mans_salva(lista); mans_render(); }
