@@ -817,8 +817,8 @@
                 </div>
                 </div>
                 <div id="adm-sec-mansionario" class="sezione-adm space-y-6 hidden">
-                <!-- LISTA LAVORI ORTO (condivisa sul cloud: orto_config chiave lista_lavori) -->
-                <div class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                <!-- LISTA LAVORI ORTO (condivisa sul cloud: orto_config chiave lista_lavori). Link diretto: /#lavori -->
+                <div id="lav-box" class="scroll-mt-24 bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
                     <h4 class="font-black text-emerald-700 dark:text-emerald-400">📋 Lista lavori orto</h4>
                     <p class="text-sm text-slate-500 dark:text-slate-400">Lavori da fare, condivisi tra tutti (salvati sul cloud). Spunta quando è fatto.</p>
                     <p id="lav-stato" class="text-sm font-bold text-slate-600 dark:text-slate-300"></p>
@@ -4430,6 +4430,7 @@
                 await sincronizzaCloud();
                 renderVendite();
                 renderSpese();
+                if (location.hash === '#lavori') { mostraSezioneAdmin('mansionario'); setTimeout(lavScrolla, 300); }
                 showToast(t('toast_admin_ok'), 'success');
             } catch (e) {
                 showToast('Login fallito: rete non disponibile', 'error');
@@ -5620,6 +5621,14 @@
             box.innerHTML = html || '<p class="text-base text-slate-400">Nessun lavoro in lista.</p>';
         }
         window.lavRender = lavRender;
+        // Link diretto https://.../#lavori: apre l'area admin sulla lista lavori
+        // (se non si e' ancora fatto il login, compare prima il login).
+        function lavScrolla() { const b = document.getElementById('lav-box'); if (b && b.offsetParent) b.scrollIntoView({ block: 'start' }); }
+        window.apriListaLavoriDaLink = function() {
+            mostraAdminView();
+            mostraSezioneAdmin('mansionario');
+            setTimeout(lavScrolla, 400);
+        };
         window.lavSpunta = async function(id, val) {
             await lavModifica(function(l) {
                 l.forEach(function(x) { if (String(x.id) === String(id)) { x.fatto = !!val; x.fatto_il = val ? oggiLocaleISO() : null; } });
@@ -6424,6 +6433,7 @@
                 if (!document.getElementById('admin-panel').classList.contains('hidden')) return;
                 if (h === 'prodotti' || h === 'ordini') mostraSezione(h);
                 else if (h === 'mappa') mostraMappa();
+                else if (h === 'lavori') apriListaLavoriDaLink();
                 else mostraHome();
             })();
             applicaTraduzioni();
