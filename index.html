@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Al Bel Ort — ordina online verdura fresca a KM 0 (e fragole di stagione) e prodotti artigianali della dispensa. Ritiro in orto o consegna a domicilio, ordini via WhatsApp.">
+    <meta name="description" content="Al Bel Ort, orto ad Arcisate (Varese): verdura fresca a KM 0, fragole di stagione e prodotti artigianali della dispensa. Ritiro in orto o consegna a domicilio, ordini via WhatsApp.">
     <link rel="canonical" href="https://emanuelezanardo.github.io/">
-    <meta property="og:title" content="Al Bel Ort — Il tuo Orto a KM 0">
+    <meta property="og:title" content="Al Bel Ort — Il tuo Orto a KM 0 ad Arcisate (Varese)">
     <meta property="og:description" content="Scegli i prodotti freschi dell'orto o esplora la dispensa con box e lavorati artigianali. Ordina in pochi click via WhatsApp.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://emanuelezanardo.github.io/">
@@ -23,18 +23,119 @@
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Al Bel Ort",
-        "url": "https://emanuelezanardo.github.io/",
-        "description": "Ordina online verdura fresca a KM 0 (e fragole di stagione) e prodotti artigianali della dispensa. Ritiro in orto o consegna a domicilio, ordini via WhatsApp."
+      "@type": [
+        "LocalBusiness",
+        "GroceryStore"
+      ],
+      "@id": "https://emanuelezanardo.github.io/#azienda",
+      "name": "Al Bel Ort",
+      "alternateName": "Al Bel Ort – Orto a km 0 Arcisate",
+      "url": "https://emanuelezanardo.github.io/",
+      "description": "Orto ad Arcisate, in provincia di Varese: verdura fresca di stagione a km 0, fragole e prodotti artigianali della dispensa. Vendita diretta dal produttore, ordini online via WhatsApp, ritiro in orto o consegna a domicilio.",
+      "image": "https://emanuelezanardo.github.io/og-image.png",
+      "logo": "https://emanuelezanardo.github.io/logo-al-bel-ort.png",
+      "telephone": "+39 345 111 4337",
+      "priceRange": "€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via C. Monti",
+        "addressLocality": "Arcisate",
+        "postalCode": "21051",
+        "addressRegion": "VA",
+        "addressCountry": "IT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.8440721,
+        "longitude": 8.8781779
+      },
+      "hasMap": "https://maps.app.goo.gl/GQCH5qQ7toiEp3rm9",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Arcisate"
+        },
+        {
+          "@type": "City",
+          "name": "Varese"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Provincia di Varese"
+        }
+      ],
+      "keywords": "verdura km 0 Varese, frutta e verdura fresca Arcisate, orto km 0, vendita diretta verdura, box verdura, fragole Varese",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "ordini",
+        "telephone": "+39 345 111 4337",
+        "url": "https://wa.me/393451114337",
+        "availableLanguage": [
+          "it",
+          "en",
+          "de"
+        ]
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Prodotti Al Bel Ort",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Verdura fresca di stagione a km 0"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Fragole di stagione"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Box verdura dell'orto"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Prodotti artigianali della dispensa"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://emanuelezanardo.github.io/#sito",
+      "url": "https://emanuelezanardo.github.io/",
+      "name": "Al Bel Ort",
+      "inLanguage": [
+        "it",
+        "en",
+        "de"
+      ],
+      "publisher": {
+        "@id": "https://emanuelezanardo.github.io/#azienda"
+      }
     }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
-    <title>Al Bel Ort</title>
+    <title>Al Bel Ort — Verdura a KM 0 ad Arcisate (Varese)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -639,6 +740,43 @@
                     </div>
 
 
+                    <!-- SPESE PREVISTE (solo admin): tabella Supabase orto_spese_previste -->
+                    <div id="spv-box" class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                        <h5 class="font-black text-indigo-700 dark:text-indigo-300">🔮 Spese previste</h5>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Cose da comprare/pagare in futuro, con il mese indicativo. Non entrano nei conti finché non diventano spese vere.</p>
+                        <p id="spv-warning" class="hidden text-sm font-bold text-amber-600 dark:text-amber-400"></p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="col-span-2">
+                                <label for="spv-descrizione" class="block text-xs text-slate-400 font-bold mb-1">Per cosa</label>
+                                <input type="text" id="spv-descrizione" maxlength="200" placeholder="Es. Semi primavera, faretti serra…" class="w-full text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <input type="number" id="spv-importo" placeholder="Importo stimato (€)" min="0" step="0.01" inputmode="decimal" aria-label="Importo stimato" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="month" id="spv-mese" aria-label="Mese previsto" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <button onclick="aggiungiSpesaPrevista(this)" class="w-full bg-indigo-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">➕ Aggiungi spesa prevista</button>
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div class="bg-indigo-50 dark:bg-slate-700 p-3 rounded-2xl">
+                                <span class="block text-xs text-slate-400 font-bold">Totale previsto</span>
+                                <span id="spv-totale" class="text-2xl font-black text-indigo-600 dark:text-indigo-300">0.00 €</span>
+                            </div>
+                            <div class="bg-emerald-50 dark:bg-slate-700 p-3 rounded-2xl">
+                                <span class="block text-xs text-slate-400 font-bold">Cassa dopo le spese previste</span>
+                                <span id="spv-cassa-dopo" class="text-2xl font-black text-emerald-600">—</span>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                            <input type="checkbox" id="spv-mostra-fatte" onchange="renderSpesePreviste()" class="accent-emerald-600"> Mostra anche quelle già fatte
+                        </label>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead><tr class="text-left text-slate-400">
+                                    <th class="px-3 py-2">Mese</th><th class="px-3 py-2">Per cosa</th><th class="px-3 py-2">Importo</th><th class="px-3 py-2">Stato</th><th class="px-3 py-2"></th>
+                                </tr></thead>
+                                <tbody id="spv-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
                     <!-- DEBITOI AZIENDALI (solo admin): tabella Supabase orto_debiti_crediti, tipo='debito' -->
                     <div id="dc-debito-box" class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
                         <h5 class="font-black text-red-700 dark:text-red-400">📕 Debiti dell'azienda</h5>
@@ -679,6 +817,21 @@
                 </div>
                 </div>
                 <div id="adm-sec-mansionario" class="sezione-adm space-y-6 hidden">
+                <!-- LISTA LAVORI ORTO (condivisa sul cloud: orto_config chiave lista_lavori) -->
+                <div class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                    <h4 class="font-black text-emerald-700 dark:text-emerald-400">📋 Lista lavori orto</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Lavori da fare, condivisi tra tutti (salvati sul cloud). Spunta quando è fatto.</p>
+                    <p id="lav-stato" class="text-sm font-bold text-slate-600 dark:text-slate-300"></p>
+                    <div id="lav-lista" class="space-y-4"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="lav-testo" maxlength="160" placeholder="Nuovo lavoro" class="sm:col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="lav-gruppo" aria-label="Quando" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                    </div>
+                    <button onclick="lavAggiungi(this)" class="w-full bg-emerald-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">➕ Aggiungi lavoro</button>
+                    <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                        <input type="checkbox" id="lav-mostra-fatti" onchange="lavRender()" class="accent-emerald-600" checked> Mostra anche quelli fatti
+                    </label>
+                </div>
                 <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-2xl space-y-4 border dark:border-slate-600">
                     <h4 class="font-black text-emerald-700 dark:text-emerald-400">🗓️ Mansionario settimanale</h4>
                     <p class="text-sm font-bold text-amber-700 dark:text-amber-300">Versione di prova: i dati restano solo su questo dispositivo (localStorage, chiave orto_mansionario_v1) finché non esiste una tabella cloud. Nessuna sincronizzazione con altri dispositivi.</p>
@@ -746,7 +899,7 @@
                         <span class="absolute bottom-1.5 right-1.5 bg-black/65 text-white text-[11px] font-bold px-2 py-0.5 rounded-full" data-i18n="cat_dovesiamo_badge">🛰️ Apri in Maps</span>
                     </span>
                     <span class="block mt-2 text-lg font-black titolo-serif text-slate-900 dark:text-white" data-i18n="nav_dovesiamo">Dove siamo</span>
-                    <span class="block text-sm text-slate-500 dark:text-slate-400" data-i18n="cat_dovesiamo_d">Vista satellitare · tocca per aprire in Maps</span>
+                    <span class="block text-sm text-slate-500 dark:text-slate-400" data-i18n="cat_dovesiamo_d">Arcisate (Varese) · tocca per aprire in Maps</span>
                 </a>
             </section>
 
@@ -1313,7 +1466,7 @@
                 bed_sheets_title: "📷 Schede dei letti",
                 bed_sheets_desc: "Le stesse pagine che si aprono inquadrando il QR sul paletto di ogni letto: cosa cresce, stato delle colture e ordini.",
                 nav_dovesiamo: "Dove siamo",
-                cat_dovesiamo_d: "Vista satellitare · tocca per aprire in Maps",
+                cat_dovesiamo_d: "Arcisate (Varese) · tocca per aprire in Maps",
                 cat_dovesiamo_badge: "🛰️ Apri in Maps",
                 nav_mappa: "Mappa dell'orto",
                 adm_nav_panoramica: "Panoramica",
@@ -1445,7 +1598,7 @@
                 zoom_out: "Riduci mappa",
                 no_products: "Nessun prodotto disponibile.",
                 sown: "Semina",
-                harvest_eta: "Pronto previsto il:",
+                harvest_eta: "Stima raccolto:",
                 maturation: "Maturazione Raccolto",
                 field_hint: "{p} disponibili in campo (Clicca per vedere sulla mappa)",
                 toast_added: "{p} aggiunto al carrello!",
@@ -1525,9 +1678,9 @@
                 mature_now: "Pronta per la raccolta",
                 preorder_badge_txt: "Pre-ordine",
                 preorder_eta: "Raccolto stimato:",
-                preorder_note: "Pre-ordina il raccolto di questa postazione: ti avviseremo quando sarà pronta da ritirare. La data è una stima — il clima può anticiparla o posticiparla di qualche giorno.",
-                preorder_wa_note: "🌱 Nota: le righe PRE-ORDINE saranno disponibili intorno alla data stimata; ti confermeremo la data esatta di ritiro o consegna.",
-                wa_eta_label: "Data stimata",
+                preorder_note: "Pre-ordina il raccolto di questa postazione: ti avviseremo quando sarà pronta da ritirare. Il periodo è una stima su due mesi: il meteo può anticipare o posticipare il raccolto.",
+                preorder_wa_note: "🌱 Nota: le righe PRE-ORDINE saranno disponibili nel periodo stimato; ti confermeremo la data esatta di ritiro o consegna.",
+                wa_eta_label: "Periodo stimato",
                 dark_toggle: "Attiva/disattiva modalità scura",
                 meteo_loading: "Caricamento meteo...",
                 sales_title: "💰 Vendite",
@@ -1667,7 +1820,7 @@
                 bed_sheets_title: "📷 Bed cards",
                 bed_sheets_desc: "The same pages that open when scanning the QR on each bed's post: what grows there, crop status and orders.",
                 nav_dovesiamo: "Find us",
-                cat_dovesiamo_d: "Satellite view · tap to open in Maps",
+                cat_dovesiamo_d: "Arcisate (Varese, Italy) · tap to open in Maps",
                 cat_dovesiamo_badge: "🛰️ Open in Maps",
                 nav_mappa: "Garden map",
                 adm_nav_panoramica: "Overview",
@@ -1788,7 +1941,7 @@
                 zoom_out: "Zoom out map",
                 no_products: "No products available.",
                 sown: "Sown",
-                harvest_eta: "Expected ready:",
+                harvest_eta: "Estimated harvest:",
                 maturation: "Crop Maturation",
                 field_hint: "{p} available in the field (click to view on map)",
                 toast_added: "{p} added to cart!",
@@ -1868,9 +2021,9 @@
                 mature_now: "Ready to harvest",
                 preorder_badge_txt: "Pre-order",
                 preorder_eta: "Estimated harvest:",
-                preorder_note: "Pre-order this plot's harvest: we'll let you know when it's ready to pick up. The date is an estimate — the weather may bring it forward or push it back by a few days.",
-                preorder_wa_note: "🌱 Note: PRE-ORDER lines will be available around the estimated date; we'll confirm the exact pickup or delivery date.",
-                wa_eta_label: "Estimated date",
+                preorder_note: "Pre-order this plot's harvest: we'll let you know when it's ready to pick up. The period is a two-month estimate: the weather may bring the harvest forward or push it back.",
+                preorder_wa_note: "🌱 Note: PRE-ORDER lines will be available in the estimated period; we'll confirm the exact pickup or delivery date.",
+                wa_eta_label: "Estimated period",
                 dark_toggle: "Toggle dark mode",
                 meteo_loading: "Loading weather...",
                 sales_title: "💰 Sales",
@@ -2009,7 +2162,7 @@
                 cat_meteo_d: "Lokale Vorhersage",
                 cat_mappa_d: "Die 14 Beete von oben",
                 nav_dovesiamo: "Anfahrt",
-                cat_dovesiamo_d: "Satellitenansicht · zum Öffnen in Maps tippen",
+                cat_dovesiamo_d: "Arcisate (Varese, Italien) · zum Öffnen in Maps tippen",
                 cat_dovesiamo_badge: "🛰️ In Maps öffnen",
                 nav_mappa: "Gartenplan",
                 adm_nav_panoramica: "Übersicht",
@@ -2141,7 +2294,7 @@
                 zoom_out: "Karte verkleinern",
                 no_products: "Keine Produkte verfügbar.",
                 sown: "Aussaat",
-                harvest_eta: "Voraussichtlich bereit:",
+                harvest_eta: "Geschätzte Ernte:",
                 maturation: "Reifung",
                 field_hint: "{p} auf dem Feld verfügbar (klicken für Karte)",
                 toast_added: "{p} zum Warenkorb hinzugefügt!",
@@ -2221,9 +2374,9 @@
                 mature_now: "Erntebereit",
                 preorder_badge_txt: "Vorbestellung",
                 preorder_eta: "Voraussichtliche Ernte:",
-                preorder_note: "Bestelle die Ernte dieser Parzelle vor: Wir melden uns, sobald sie abholbereit ist. Das Datum ist eine Schätzung — das Wetter kann es um einige Tage vorverlegen oder verschieben.",
-                preorder_wa_note: "🌱 Hinweis: VORBESTELLUNG-Positionen sind um das geschätzte Datum verfügbar; wir bestätigen das genaue Abhol- oder Lieferdatum.",
-                wa_eta_label: "Geschätztes Datum",
+                preorder_note: "Bestelle die Ernte dieser Parzelle vor: Wir melden uns, sobald sie abholbereit ist. Der Zeitraum ist eine Schätzung über zwei Monate: Das Wetter kann die Ernte vorverlegen oder verschieben.",
+                preorder_wa_note: "🌱 Hinweis: VORBESTELLUNG-Positionen sind im geschätzten Zeitraum verfügbar; wir bestätigen das genaue Abhol- oder Lieferdatum.",
+                wa_eta_label: "Geschätzter Zeitraum",
                 dark_toggle: "Dunkelmodus umschalten",
                 meteo_loading: "Wetter wird geladen...",
                 sales_title: "💰 Verkäufe",
@@ -2598,8 +2751,14 @@
             let perc = Math.max(0, Math.min(100, (trascorsi / giorniMaturazione) * 100));
             let color = perc < 30 ? 'bg-rose-500' : perc >= 95 ? 'bg-emerald-500' : 'bg-amber-500';
             
-            const options = { day: 'numeric', month: 'short', year: 'numeric' };
-            const dataRaccoltoFormattata = raccolta.toLocaleDateString(currentLang === 'de' ? 'de-DE' : currentLang === 'en' ? 'en-GB' : 'it-IT', options);
+            // Stima su due mesi, non un giorno preciso: il mese stimato e il
+            // successivo (es. stima 31 gennaio -> "gen – feb 2027").
+            const loc = currentLang === 'de' ? 'de-DE' : currentLang === 'en' ? 'en-GB' : 'it-IT';
+            const inizio = new Date(raccolta.getFullYear(), raccolta.getMonth(), 1, 12);
+            const fine = new Date(raccolta.getFullYear(), raccolta.getMonth() + 1, 1, 12);
+            const stessoAnno = inizio.getFullYear() === fine.getFullYear();
+            const dataRaccoltoFormattata = inizio.toLocaleDateString(loc, stessoAnno ? { month: 'short' } : { month: 'short', year: 'numeric' })
+                + ' – ' + fine.toLocaleDateString(loc, { month: 'short', year: 'numeric' });
             
             return { 
                 perc: perc.toFixed(0), 
@@ -3151,6 +3310,8 @@
             if ((nome === 'spese' || nome === 'vendite') && typeof caricaDebitiCrediti === 'function') caricaDebitiCrediti();
             if (nome === 'broadcast' && typeof renderBroadcast === 'function') renderBroadcast();
             if (nome === 'mansionario' && typeof mans_render === 'function') mans_render();
+            if (nome === 'mansionario' && typeof caricaListaLavori === 'function') caricaListaLavori();
+            if (nome === 'spese' && typeof caricaSpesePreviste === 'function') caricaSpesePreviste();
         };
 
         window.mostraHome = function(daHistory) {
@@ -5264,8 +5425,10 @@
             const c = cassaDati.cassa, ri = cassaDati.ricavi_totali;
             if (c && c.importo_cents != null) {
                 const speseCassa = (spese || []).filter(function(x) { return x.da_cassa && dopoBase(x, c); }).reduce(function(a, x) { return a + (Number(x.importo_cents) || 0); }, 0);
-                setText('adm-cassa', euroDaCents(c.importo_cents + venditeCents(c) - speseCassa));
-            } else setText('adm-cassa', '???');
+                cassaAttualeCents = c.importo_cents + venditeCents(c) - speseCassa;
+                setText('adm-cassa', euroDaCents(cassaAttualeCents));
+            } else { cassaAttualeCents = null; setText('adm-cassa', '???'); }
+            try { renderSpesePreviste(); } catch (e) {}
             if (ri && ri.importo_cents != null) { setText('adm-ricavi', euroDaCents(ri.importo_cents + venditeCents(ri))); setText('adm-ricavi-nota', ''); }
             else { const nv = ri ? venditeCents(ri) : 0; setText('adm-ricavi', '???'); setText('adm-ricavi-nota', ((ri && ri.nota) || '') + (nv ? ' · +' + euroDaCents(nv) + ' da vendite' : '')); }
         }
@@ -5385,6 +5548,206 @@
             if (!Array.isArray(verifica) || verifica.length) { showToast('Eliminazione non riuscita, riprova', 'error'); return; }
             debitiCrediti = debitiCrediti.filter(function(x) { return String(x.id) !== idS; });
             renderDebitiCrediti();
+        };
+
+        // ===== LISTA LAVORI ORTO (solo admin; orto_config chiave lista_lavori, JSON) =====
+        // Ogni modifica rilegge la lista dal cloud, applica il cambio e salva:
+        // cosi' se due persone la usano insieme non si cancellano a vicenda.
+        const LAV_GRUPPI = ['Prima di marzo', 'Appena salgono le temperature', 'Altro'];
+        function lavDefault() {
+            const a = ['Finire tutta parte cisterne', 'Sistemare dentro capannone', 'Iniziare a setacciare un po\' di compost', 'Finire allacciamento corrente', 'Mettere faretti e motori serre', 'Fare aiuole', 'Fare «casetta» per la vendita in orto', 'Collegare e coprire bene serre', 'Preparare semenzaio completo (tavoli con plateaux pronti, irrigazione sopra)', 'Finire progetto piante estive', 'Comprare semi'];
+            const b = ['Seminare semenzaio', 'Iniziare a pulire letti', 'Iniziare a preparare i letti per le piante estive'];
+            return a.map(function(t, i) { return { id: 'l' + (i + 1), gruppo: LAV_GRUPPI[0], testo: t, fatto: false }; })
+                .concat(b.map(function(t, i) { return { id: 'l' + (a.length + i + 1), gruppo: LAV_GRUPPI[1], testo: t, fatto: false }; }));
+        }
+        let lavLista = null;
+        let lavStato = 'non_caricato'; // 'ok' | 'errore'
+        function lavDaRighe(r) {
+            if (r && r[0] && r[0].valore) {
+                try {
+                    const j = JSON.parse(r[0].valore);
+                    if (Array.isArray(j)) return j.filter(function(x) { return x && typeof x.testo === 'string' && x.id != null; });
+                } catch (e) {}
+            }
+            return lavDefault();
+        }
+        async function caricaListaLavori() {
+            const sel = document.getElementById('lav-gruppo');
+            if (sel && !sel.options.length) sel.innerHTML = LAV_GRUPPI.map(function(g) { return '<option value="' + escapeAttr(g) + '">' + escapeHtml(g) + '</option>'; }).join('');
+            const r = await sb('orto_config?chiave=eq.lista_lavori&select=valore');
+            if (!Array.isArray(r)) { lavStato = 'errore'; lavRender(); return; }
+            lavLista = lavDaRighe(r); lavStato = 'ok';
+            lavRender();
+        }
+        window.caricaListaLavori = caricaListaLavori;
+        async function lavModifica(fn) {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return false; }
+            const r = await sb('orto_config?chiave=eq.lista_lavori&select=valore');
+            if (!Array.isArray(r)) { showToast('Cloud non raggiungibile: lista lavori NON salvata, riprova.', 'error'); lavRender(); return false; }
+            const base = lavDaRighe(r);
+            fn(base);
+            const ok = await sb('orto_config?on_conflict=chiave', {
+                method: 'POST',
+                headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+                body: JSON.stringify({ chiave: 'lista_lavori', valore: JSON.stringify(base), updated_at: new Date().toISOString() })
+            });
+            if (!ok) { showToast('Lista lavori NON salvata: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); lavLista = lavDaRighe(r); lavRender(); return false; }
+            lavLista = base; lavStato = 'ok';
+            lavRender();
+            return true;
+        }
+        function lavRender() {
+            const box = document.getElementById('lav-lista');
+            if (!box) return;
+            setText('lav-stato', lavStato === 'errore' ? '☁️ Cloud non raggiungibile: lista non aggiornata, riprova tra poco.' : '');
+            if (!lavLista) { box.innerHTML = '<p class="text-base text-slate-400">' + (lavStato === 'errore' ? 'Lista non disponibile.' : 'Caricamento…') + '</p>'; return; }
+            const mostraFatti = (document.getElementById('lav-mostra-fatti') || {}).checked !== false;
+            const gruppi = LAV_GRUPPI.concat(lavLista.map(function(x) { return x.gruppo; })).filter(function(g, i, arr) { return g && arr.indexOf(g) === i; });
+            const html = gruppi.map(function(g) {
+                const voci = lavLista.filter(function(x) { return x.gruppo === g; });
+                if (!voci.length) return '';
+                const fatti = voci.filter(function(x) { return x.fatto; }).length;
+                const vis = voci.filter(function(x) { return mostraFatti || !x.fatto; });
+                return '<div><div class="font-bold text-slate-700 dark:text-slate-200 mb-1">' + escapeHtml(g) + ' <span class="text-sm font-normal text-slate-400">(' + fatti + '/' + voci.length + ' fatti)</span></div>'
+                    + vis.map(function(x) {
+                        const id = escapeAttr(String(x.id));
+                        return '<div class="flex items-center gap-2 py-1"><label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">'
+                            + '<input type="checkbox" class="w-5 h-5 shrink-0 accent-emerald-600" data-lav-id="' + id + '" onchange="lavSpunta(this.dataset.lavId, this.checked)"' + (x.fatto ? ' checked' : '') + '>'
+                            + '<span class="text-base break-words' + (x.fatto ? ' line-through text-slate-400' : '') + '">' + escapeHtml(x.testo) + '</span></label>'
+                            + '<button data-lav-id="' + id + '" onclick="lavElimina(this.dataset.lavId)" aria-label="Togli dalla lista" class="text-red-500 font-bold px-2 shrink-0">✕</button></div>';
+                    }).join('') + '</div>';
+            }).join('');
+            box.innerHTML = html || '<p class="text-base text-slate-400">Nessun lavoro in lista.</p>';
+        }
+        window.lavRender = lavRender;
+        window.lavSpunta = async function(id, val) {
+            await lavModifica(function(l) {
+                l.forEach(function(x) { if (String(x.id) === String(id)) { x.fatto = !!val; x.fatto_il = val ? oggiLocaleISO() : null; } });
+            });
+        };
+        window.lavElimina = async function(id) {
+            const x = (lavLista || []).find(function(v) { return String(v.id) === String(id); });
+            if (!x || !confirm('Togliere «' + x.testo + '» dalla lista?')) return;
+            await lavModifica(function(l) { for (let i = l.length - 1; i >= 0; i--) if (String(l[i].id) === String(id)) l.splice(i, 1); });
+        };
+        window.lavAggiungi = async function(btn) {
+            const inp = document.getElementById('lav-testo');
+            const sel = document.getElementById('lav-gruppo');
+            const testo = String((inp && inp.value) || '').trim().slice(0, 160);
+            if (!testo) { showToast('Scrivi il lavoro da aggiungere.', 'error'); return; }
+            const gruppo = (sel && sel.value) || LAV_GRUPPI[0];
+            if (btn) btn.disabled = true;
+            try {
+                const ok = await lavModifica(function(l) { l.push({ id: 'l' + Date.now().toString(36), gruppo: gruppo, testo: testo, fatto: false }); });
+                if (ok) { inp.value = ''; showToast('Lavoro aggiunto', 'success'); }
+            } finally { if (btn) btn.disabled = false; }
+        };
+
+        // ===== SPESE PREVISTE (solo admin; tabella orto_spese_previste) =====
+        // Non entrano in saldi, cassa o CSV: sono solo un promemoria con totale.
+        let spesePreviste = [];
+        let spvStato = 'non_caricato'; // 'ok' | 'mancante' | 'errore' | 'non_admin'
+        let cassaAttualeCents = null; // aggiornata da renderCassa()
+        function spvMese(d) {
+            if (!d) return '—';
+            const x = parseDataLocale(String(d).slice(0, 10));
+            return isNaN(x) ? String(d) : x.toLocaleDateString('it-IT', { month: 'short', year: 'numeric' });
+        }
+        async function caricaSpesePreviste() {
+            if (!adminAccessToken) { spvStato = 'non_admin'; renderSpesePreviste(); return; }
+            const righe = await sb('orto_spese_previste?select=*&order=fatta.asc&order=mese.asc&order=id.asc');
+            if (Array.isArray(righe)) { spesePreviste = righe; spvStato = 'ok'; }
+            else if (/orto_spese_previste|PGRST205|schema cache/i.test(sbUltimoErrore || '')) spvStato = 'mancante';
+            else spvStato = 'errore';
+            renderSpesePreviste();
+        }
+        window.caricaSpesePreviste = caricaSpesePreviste;
+        function renderSpesePreviste() {
+            const tbody = document.getElementById('spv-tbody');
+            if (!tbody) return;
+            const warn = document.getElementById('spv-warning');
+            let msg = '';
+            if (spvStato === 'non_admin') msg = '🔒 Accedi come admin per vedere e inserire le spese previste.';
+            else if (spvStato === 'mancante') msg = '☁️ Archivio spese previste non ancora attivo sul cloud: va creata la tabella (security/2026-11-30-spese-previste.sql).';
+            else if (spvStato === 'errore') msg = '☁️ Cloud non raggiungibile: dati non aggiornati, riprova tra poco.';
+            if (warn) { warn.textContent = msg; warn.classList.toggle('hidden', !msg); }
+            const aperte = spesePreviste.filter(function(r) { return !r.fatta; });
+            const tot = aperte.reduce(function(a, r) { return a + (Number(r.importo_cents) || 0); }, 0);
+            setText('spv-totale', dcCents(tot));
+            const dopo = document.getElementById('spv-cassa-dopo');
+            if (dopo) {
+                dopo.textContent = cassaAttualeCents == null ? '—' : euroDaCents(cassaAttualeCents - tot);
+                dopo.classList.toggle('text-red-600', cassaAttualeCents != null && cassaAttualeCents - tot < 0);
+            }
+            const mostra = (document.getElementById('spv-mostra-fatte') || {}).checked;
+            const righe = spesePreviste.filter(function(r) { return mostra || !r.fatta; });
+            if (!righe.length) { tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-3 text-slate-400">Nessuna spesa prevista.</td></tr>'; return; }
+            tbody.innerHTML = righe.map(function(r) {
+                const id = escapeAttr(String(r.id));
+                const stato = r.fatta
+                    ? '<span class="text-emerald-600 font-bold">✓ Fatta' + (r.fatta_il ? ' ' + escapeHtml(String(r.fatta_il).slice(0, 10)) : '') + '</span>'
+                    : '<button data-spv-id="' + id + '" onclick="segnaFattaSPV(this.dataset.spvId)" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Segna fatta</button>';
+                return '<tr class="border-t dark:border-slate-600' + (r.fatta ? ' opacity-60' : '') + '">'
+                    + '<td class="px-3 py-2 whitespace-nowrap">' + escapeHtml(spvMese(r.mese)) + '</td>'
+                    + '<td class="px-3 py-2 font-bold">' + escapeHtml(r.descrizione) + '</td>'
+                    + '<td class="px-3 py-2 whitespace-nowrap font-bold">' + dcCents(r.importo_cents) + '</td>'
+                    + '<td class="px-3 py-2">' + stato + '</td>'
+                    + '<td class="px-3 py-2"><button data-spv-id="' + id + '" onclick="eliminaSPV(this.dataset.spvId)" aria-label="Elimina" class="text-red-500 font-bold">✕</button></td>'
+                    + '</tr>';
+            }).join('');
+        }
+        window.renderSpesePreviste = renderSpesePreviste;
+        window.aggiungiSpesaPrevista = async function(btn) {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const dEl = document.getElementById('spv-descrizione');
+            const iEl = document.getElementById('spv-importo');
+            const mEl = document.getElementById('spv-mese');
+            const descrizione = String(dEl.value || '').trim();
+            const cents = Math.round(parseFloat(String(iEl.value || '').replace(',', '.')) * 100);
+            const mese = /^\d{4}-\d{2}$/.test(mEl.value || '') ? mEl.value + '-01' : null;
+            if (!descrizione || !(cents > 0)) { showToast('Compila per cosa e l\'importo stimato.', 'error'); return; }
+            if (btn) btn.disabled = true;
+            try {
+                const res = await sb('orto_spese_previste', {
+                    method: 'POST',
+                    headers: { 'Prefer': 'return=representation' },
+                    body: JSON.stringify({ descrizione: descrizione.slice(0, 200), importo_cents: cents, mese: mese })
+                });
+                if (res && res[0]) {
+                    spesePreviste.push(res[0]); spvStato = 'ok';
+                    dEl.value = ''; iEl.value = '';
+                    renderSpesePreviste();
+                    showToast('Spesa prevista salvata!', 'success');
+                } else {
+                    showToast('Spesa prevista NON salvata: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error');
+                    await caricaSpesePreviste();
+                }
+            } finally { if (btn) btn.disabled = false; }
+        };
+        window.segnaFattaSPV = async function(id) {
+            const r = spesePreviste.find(function(x) { return String(x.id) === String(id); });
+            if (!r || !confirm('Segnare «' + r.descrizione + '» come fatta? Ricordati di registrarla anche tra le spese vere.')) return;
+            const res = await sb('orto_spese_previste?id=eq.' + encodeURIComponent(String(id)), {
+                method: 'PATCH',
+                headers: { 'Prefer': 'return=representation' },
+                body: JSON.stringify({ fatta: true, fatta_il: oggiLocaleISO() })
+            });
+            if (res && res[0]) {
+                Object.assign(r, res[0]); renderSpesePreviste();
+                const de = document.getElementById('sp-descr'), im = document.getElementById('sp-importo');
+                if (de && !de.value) de.value = r.descrizione;
+                if (im && !im.value) im.value = ((Number(r.importo_cents) || 0) / 100).toFixed(2);
+                showToast('Fatta! Ho precompilato il modulo spese: controlla e salva.', 'success');
+            } else showToast('Cloud non disponibile: modifica NON salvata', 'error');
+        };
+        window.eliminaSPV = async function(id) {
+            if (!confirm('Eliminare definitivamente questa spesa prevista?')) return;
+            const idS = String(id);
+            await sb('orto_spese_previste?id=eq.' + encodeURIComponent(idS), { method: 'DELETE' });
+            const verifica = await sb('orto_spese_previste?id=eq.' + encodeURIComponent(idS) + '&select=id');
+            if (!Array.isArray(verifica) || verifica.length) { showToast('Eliminazione non riuscita, riprova', 'error'); return; }
+            spesePreviste = spesePreviste.filter(function(x) { return String(x.id) !== idS; });
+            renderSpesePreviste();
         };
 
         async function renderSpese() {
