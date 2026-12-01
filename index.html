@@ -246,6 +246,7 @@
                 <button onclick="apriSezioneAdminDaSidebar('broadcast')" data-admsez="broadcast" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📣 <span data-i18n="adm_nav_broadcast">Broadcast</span></button>
                 <button onclick="apriSezioneAdminDaSidebar('mansionario')" data-admsez="mansionario" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🗓️ Mansionario</button>
                 <a href="/qr-letti.html" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 block text-center">🔳 QR letti</a>
+                <button onclick="apriSezioneAdminDaSidebar('password')" data-admsez="password" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔑 Password</button>
             </nav>
         </aside>
 
@@ -260,13 +261,13 @@
             </div>
             <div id="admin-auth-box" class="space-y-4">
                 <p class="text-lg text-slate-500 dark:text-slate-400" data-i18n="admin_pin_hint">Accedi con email e password dell'account admin (Supabase Auth). Senza account, la gestione è bloccata.</p>
-                <div class="space-y-3">
-                    <input type="email" id="admin-email" placeholder="Email" aria-label="Email" autocomplete="email" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                <form id="admin-login-form" class="space-y-3" autocomplete="on" onsubmit="event.preventDefault();effettuaLogin()">
+                    <input type="email" id="admin-email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
                     <div class="flex gap-3">
-                        <input type="password" id="admin-password" placeholder="Password" aria-label="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')effettuaLogin()" class="flex-1 min-w-0 text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
-                        <button id="admin-login-btn" onclick="effettuaLogin()" class="shrink-0 whitespace-nowrap bg-emerald-600 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md disabled:opacity-50" data-i18n="admin_enter">Entra</button>
+                        <input type="password" id="admin-password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" class="flex-1 min-w-0 text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="submit" id="admin-login-btn" class="shrink-0 whitespace-nowrap bg-emerald-600 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md disabled:opacity-50" data-i18n="admin_enter">Entra</button>
                     </div>
-                </div>
+                </form>
                 <button id="admin-logout-btn" onclick="effettuaLogout()" class="hidden text-base font-bold text-slate-500 underline">Esci</button>
                 <button id="admin-forgot-btn" onclick="richiediResetPassword()" class="text-base font-bold text-emerald-700 dark:text-emerald-400 underline">Password dimenticata? Invia mail di reset</button>
                 <p id="admin-forgot-msg" class="hidden text-base text-slate-500 dark:text-slate-400"></p>
@@ -280,13 +281,6 @@
             </div>
 
             <div id="admin-dashboard-content" class="hidden space-y-6 text-lg">
-                <div class="space-y-3 border dark:border-slate-700 rounded-2xl p-4">
-                    <p class="text-lg font-bold text-emerald-700 dark:text-emerald-400">🔑 Cambia password (sei gia' dentro)</p>
-                    <p class="text-base text-slate-500 dark:text-slate-400">Inserisci la nuova password due volte e salvala: cambia subito, senza mail.</p>
-                    <input type="password" id="admin-change-password" placeholder="Nuova password" aria-label="Nuova password" autocomplete="new-password" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
-                    <input type="password" id="admin-change-password2" placeholder="Ripeti la nuova password" aria-label="Ripeti la nuova password" autocomplete="new-password" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
-                    <button id="admin-change-btn" onclick="cambiaPasswordAdmin()" class="w-full bg-emerald-600 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md disabled:opacity-50">Salva nuova password</button>
-                </div>
                 <div class="flex gap-2 overflow-x-auto whitespace-nowrap">
                     <button onclick="mostraSezioneAdmin('panoramica')" data-admsez="panoramica" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-emerald-600 text-white">📊 <span data-i18n="adm_nav_panoramica">Panoramica</span></button>
                     <button onclick="mostraSezioneAdmin('vendite')" data-admsez="vendite" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">💰 <span data-i18n="adm_nav_vendite">Vendite</span></button>
@@ -295,6 +289,16 @@
                     <button onclick="mostraSezioneAdmin('broadcast')" data-admsez="broadcast" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📣 <span data-i18n="adm_nav_broadcast">Broadcast</span></button>
                     <button onclick="mostraSezioneAdmin('mansionario')" data-admsez="mansionario" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🗓️ Mansionario</button>
                     <a href="/qr-letti.html" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔳 QR letti</a>
+                    <button onclick="mostraSezioneAdmin('password')" data-admsez="password" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔑 Password</button>
+                </div>
+                <div id="adm-sec-password" class="sezione-adm space-y-6 hidden">
+                <div class="space-y-3 border dark:border-slate-700 rounded-2xl p-4">
+                    <p class="text-lg font-bold text-emerald-700 dark:text-emerald-400">🔑 Cambia password</p>
+                    <p class="text-base text-slate-500 dark:text-slate-400">Inserisci la nuova password due volte e salvala: cambia subito, senza mail.</p>
+                    <input type="password" id="admin-change-password" placeholder="Nuova password" aria-label="Nuova password" autocomplete="new-password" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="password" id="admin-change-password2" placeholder="Ripeti la nuova password" aria-label="Ripeti la nuova password" autocomplete="new-password" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button id="admin-change-btn" onclick="cambiaPasswordAdmin()" class="w-full bg-emerald-600 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md disabled:opacity-50">Salva nuova password</button>
+                </div>
                 </div>
                 <div id="adm-sec-panoramica" class="sezione-adm space-y-6">
                 <div class="grid grid-cols-3 gap-4 text-center">
@@ -2904,6 +2908,7 @@
         // home e mappa (prima stava sopra e spingeva tutto il sito in basso).
         window.mostraAdminView = function() {
             document.getElementById('admin-panel').classList.remove('hidden');
+            precompilaLoginAdmin();
             document.getElementById('view-home').classList.add('hidden');
             document.getElementById('view-map').classList.add('hidden');
             window.scrollTo({ top: 0, behavior: 'auto' });
@@ -4389,6 +4394,36 @@
             showToast(t('toast_plot_cleared'), 'success');
         };
 
+        // Login ricordato sul dispositivo: l'email resta in localStorage, la password
+        // la tiene solo il gestore password del browser (mai il sito).
+        function salvaCredenzialiAdmin(email, password) {
+            try { localStorage.setItem('orto_admin_email', email); } catch(e) {}
+            try {
+                if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+                    navigator.credentials.store(new PasswordCredential({ id: email, password: password, name: 'Admin Al Bel Ort' })).catch(function() {});
+                }
+            } catch(e) {}
+        }
+        let __adminPrecompilato = false;
+        function precompilaLoginAdmin() {
+            if (__adminPrecompilato || isAdminLoggedIn) return;
+            __adminPrecompilato = true;
+            const emailEl = document.getElementById('admin-email');
+            const passEl = document.getElementById('admin-password');
+            if (!emailEl || !passEl) return;
+            let salvata = '';
+            try { salvata = localStorage.getItem('orto_admin_email') || ''; } catch(e) {}
+            if (!salvata) return; // mai entrato da questo dispositivo: campi vuoti
+            if (!emailEl.value) emailEl.value = salvata;
+            try {
+                if (window.PasswordCredential && navigator.credentials && navigator.credentials.get) {
+                    navigator.credentials.get({ password: true, mediation: 'silent' }).then(function(c) {
+                        if (c && c.type === 'password' && c.id === emailEl.value && !passEl.value && c.password) passEl.value = c.password;
+                    }).catch(function() {});
+                }
+            } catch(e) {}
+        }
+
         window.toggleAdminLogin = function() {
             if (document.getElementById('admin-panel').classList.contains('hidden')) mostraAdminView();
             else { nascondiAdminView(); mostraHome(); }
@@ -4416,6 +4451,7 @@
                 }
                 adminAccessToken = data.access_token;
                 try { sessionStorage.setItem('orto_admin_token', adminAccessToken); } catch(e) {}
+                salvaCredenzialiAdmin(email, password);
                 isAdminLoggedIn = true;
                 document.getElementById('admin-auth-box').classList.add('hidden');
                 document.getElementById('admin-dashboard-content').classList.remove('hidden');
