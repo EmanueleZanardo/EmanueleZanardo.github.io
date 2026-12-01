@@ -860,10 +860,6 @@
                     <div id="mans-carico" class="text-base"></div>
                     <h5 class="font-bold text-slate-600 dark:text-slate-300">Settimana</h5>
                     <div id="mans-settimana" class="space-y-3"></div>
-                    <h5 class="font-bold text-slate-600 dark:text-slate-300">Vista tipo Gantt (una riga per attività, barra sul suo giorno)</h5>
-                    <div id="mans-gantt" class="space-y-2 overflow-x-auto"></div>
-                    <h5 class="font-bold text-slate-600 dark:text-slate-300">Tutte le attività</h5>
-                    <div id="mans-lista" class="space-y-2"></div>
                 </div>
                 </div>
             </div>
@@ -4424,6 +4420,43 @@
             } catch(e) {}
         }
 
+        // Dispositivo ricordato: dopo il primo login il refresh token resta in localStorage
+        // e la sessione si rinnova da sola. Si scollega solo con «Esci».
+        let __adminTimerRinnovo = null, adminTokenScade = 0;
+        function salvaSessioneAdmin(data) {
+            adminAccessToken = data.access_token;
+            try { sessionStorage.setItem('orto_admin_token', adminAccessToken); } catch(e) {}
+            if (data.refresh_token) { try { localStorage.setItem('orto_admin_refresh', data.refresh_token); } catch(e) {} }
+            const sec = Number(data.expires_in) || 3600;
+            adminTokenScade = Date.now() + sec * 1000;
+            if (__adminTimerRinnovo) clearTimeout(__adminTimerRinnovo);
+            __adminTimerRinnovo = setTimeout(function() { if (isAdminLoggedIn) rinnovaSessioneAdmin(); }, Math.max(30, sec - 120) * 1000);
+        }
+        async function rinnovaSessioneAdmin() {
+            let rt = null;
+            try { rt = localStorage.getItem('orto_admin_refresh'); } catch(e) {}
+            if (!rt) return false;
+            try {
+                const res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
+                    method: 'POST',
+                    headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ refresh_token: rt })
+                });
+                const data = await res.json().catch(function() { return {}; });
+                if (!res.ok || !data.access_token) {
+                    if (res.status === 400 || res.status === 401 || res.status === 403) { try { localStorage.removeItem('orto_admin_refresh'); } catch(e) {} }
+                    return false;
+                }
+                salvaSessioneAdmin(data);
+                return true;
+            } catch (e) {
+                return false; // rete assente: il dispositivo resta ricordato
+            }
+        }
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible' && isAdminLoggedIn && Date.now() > adminTokenScade - 120000) rinnovaSessioneAdmin();
+        });
+
         window.toggleAdminLogin = function() {
             if (document.getElementById('admin-panel').classList.contains('hidden')) mostraAdminView();
             else { nascondiAdminView(); mostraHome(); }
@@ -4449,8 +4482,7 @@
                     if (passEl) passEl.value = '';
                     return;
                 }
-                adminAccessToken = data.access_token;
-                try { sessionStorage.setItem('orto_admin_token', adminAccessToken); } catch(e) {}
+                salvaSessioneAdmin(data);
                 salvaCredenzialiAdmin(email, password);
                 isAdminLoggedIn = true;
                 document.getElementById('admin-auth-box').classList.add('hidden');
@@ -4475,9 +4507,13 @@
         };
 
         window.effettuaLogout = function() {
+            const tokVecchio = adminAccessToken;
             adminAccessToken = null;
             isAdminLoggedIn = false;
+            if (__adminTimerRinnovo) { clearTimeout(__adminTimerRinnovo); __adminTimerRinnovo = null; }
             try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {}
+            try { localStorage.removeItem('orto_admin_refresh'); } catch(e) {}
+            if (tokVecchio) { try { fetch(SUPABASE_URL + '/auth/v1/logout?scope=local', { method: 'POST', headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + tokVecchio } }).catch(function() {}); } catch(e) {} }
             document.getElementById('admin-dashboard-content').classList.add('hidden');
             document.getElementById('admin-auth-box').classList.remove('hidden');
             aggiornaSidebarAdmin();
@@ -4591,12 +4627,20 @@
                 const rb = document.getElementById('admin-reset-box');
                 if (rb) rb.classList.remove('hidden');
             }
-            if (!adminAccessToken) return;
+            if (!adminAccessToken && !(await rinnovaSessioneAdmin())) return;
             try {
-                const res = await fetch(SUPABASE_URL + '/auth/v1/user', {
+                let res = await fetch(SUPABASE_URL + '/auth/v1/user', {
                     headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + adminAccessToken }
                 });
-                if (!res.ok) { adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {} return; }
+                if (!res.ok) {
+                    adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {}
+                    if (!(await rinnovaSessioneAdmin())) return;
+                    res = await fetch(SUPABASE_URL + '/auth/v1/user', {
+                        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + adminAccessToken }
+                    });
+                    if (!res.ok) { adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {} return; }
+                }
+                if (!adminTokenScade) rinnovaSessioneAdmin(); // scadenza ignota: rinnova in background
                 isAdminLoggedIn = true;
                 const authBox = document.getElementById('admin-auth-box');
                 const dash = document.getElementById('admin-dashboard-content');
@@ -6583,22 +6627,6 @@
                 const att = lista.filter(function(a){ return a.giorno === gi; });
                 return '<div class="border dark:border-slate-600 rounded-xl p-3"><b>' + g + '</b>' + (att.length ? att.map(function(a){ return '<div class="text-base">• ' + mans_esc(a.nome) + ' — ' + mans_esc(a.assegnato) + ', ' + mans_esc(a.stato) + (a.critico ? ' 🌿 critico' : '') + (a.nota ? ' — ' + mans_esc(a.nota) : '') + '</div>'; }).join('') : '<div class="text-base text-slate-400">Nessuna attività</div>') + '</div>';
             }).join('');
-            const gg = document.getElementById('mans-gantt');
-            if (gg) gg.innerHTML = lista.map(function(a){
-                const left = (a.giorno / 7 * 100).toFixed(1);
-                return '<div class="flex items-center gap-2 text-base"><span class="w-56 shrink-0 truncate">' + mans_esc(a.nome) + '</span><span class="relative flex-1 h-5 bg-slate-100 dark:bg-slate-700 rounded"><span class="absolute top-0 h-5 bg-emerald-500 rounded" style="left:' + left + '%;width:14.28%"></span></span><span class="shrink-0">' + MANS_GIORNI[a.giorno] + '</span></div>';
-            }).join('');
-            const le = document.getElementById('mans-lista');
-            if (le) le.innerHTML = lista.map(function(a){
-                const deps = (a.dipendenze || []).map(function(d){ const t = mans_trova(lista, d); return t ? t.nome : d; }).join(', ') || 'nessuna';
-                return '<div class="border dark:border-slate-600 rounded-xl p-3 space-y-2"><div class="font-bold">' + mans_esc(a.nome) + ' <span class="font-normal text-slate-500">(' + mans_esc(a.categoria) + ', ' + MANS_GIORNI_LUNGHI[a.giorno] + (a.critico ? ', 🌿 critico' : '') + ')</span></div>'
-                + '<div class="text-sm text-slate-500">Dipende da: ' + mans_esc(deps) + (a.nota ? ' — ' + mans_esc(a.nota) : '') + '</div>'
-                + '<div class="flex gap-2 flex-wrap text-base"><select aria-label="Assegnata a" onchange="mans_cambia(\'' + a.id + '\',\'assegnato\',this.value)">' + MANS_MEMBRI.map(function(m){ return '<option value="' + m + '"' + (m === a.assegnato ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select>'
-                + '<select aria-label="Stato attività" onchange="mans_cambia(\'' + a.id + '\',\'stato\',this.value)">' + ['da fare','in corso','fatta','rimandata'].map(function(st){ return '<option value="' + st + '"' + (st === a.stato ? ' selected' : '') + '>' + st + '</option>'; }).join('') + '</select>'
-                + '<button onclick="mans_rimandaUI(\'' + a.id + '\',1)" class="bg-slate-200 dark:bg-slate-700 px-3 py-1 rounded-lg font-bold">Rimanda +1 giorno</button>'
-                + '<button onclick="mans_rimandaUI(\'' + a.id + '\',2)" class="bg-slate-200 dark:bg-slate-700 px-3 py-1 rounded-lg font-bold">+2 giorni</button>'
-                + '<button onclick="mans_elimina(\'' + a.id + '\')" class="bg-red-100 dark:bg-red-900/40 px-3 py-1 rounded-lg font-bold">Elimina</button></div></div>';
-            }).join('');
         }
         function mans_aggiungi() {
             const nome = (document.getElementById('mans-nome').value || '').trim();
@@ -6608,9 +6636,6 @@
             lista.push({id:'m' + Date.now(), nome:nome, categoria:document.getElementById('mans-categoria').value, assegnato:document.getElementById('mans-assegnato').value, giorno:Number(document.getElementById('mans-giorno').value), stato:'da fare', critico:!!document.getElementById('mans-critico').checked, dipendenze:deps, nota:''});
             mans_salva(lista); document.getElementById('mans-nome').value = ''; mans_msg('Attività aggiunta.'); mans_render();
         }
-        function mans_cambia(id, campo, valore) { const lista = mans_carica(); const a = mans_trova(lista, id); if (!a) return; if (campo === 'assegnato') a.assegnato = valore; if (campo === 'stato') { a.stato = valore; if (valore !== 'rimandata') a.nota = ''; } mans_salva(lista); mans_render(); }
-        function mans_rimandaUI(id, giorni) { const lista = mans_carica(); const r = mans_rimandaPuro(lista, id, giorni); if (!r.ok) { mans_msg('Rimando bloccato: ' + r.motivo); return; } mans_salva(lista); mans_msg('Attività spostata a ' + MANS_GIORNI_LUNGHI[r.nuovo] + '.'); mans_render(); }
-        function mans_elimina(id) { let lista = mans_carica().filter(function(a){ return a.id !== id; }); lista.forEach(function(a){ a.dipendenze = (a.dipendenze || []).filter(function(d){ return d !== id; }); }); mans_salva(lista); mans_render(); }
         function mans_distribuisciUI() { const lista = mans_distribuisciPuro(mans_carica()); mans_salva(lista); mans_msg('Attività non fatte ridistribuite in modo uniforme, rispettando le dipendenze.'); mans_render(); }
         function mans_ripristina() { const d = mans_default(); mans_salva(d); mans_msg('Ripristinate le 20 attività di prova.'); mans_render(); }
         /* MANSIONARIO-END */
