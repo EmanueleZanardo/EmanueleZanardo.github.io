@@ -244,7 +244,10 @@
                 <button onclick="apriSezioneAdminDaSidebar('ordini')" data-admsez="ordini" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🧾 <span data-i18n="adm_nav_ordini">Ordini</span></button>
                 <button onclick="apriSezioneAdminDaSidebar('spese')" data-admsez="spese" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">💸 <span data-i18n="adm_nav_spese">Spese</span></button>
                 <button onclick="apriSezioneAdminDaSidebar('broadcast')" data-admsez="broadcast" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📣 <span data-i18n="adm_nav_broadcast">Broadcast</span></button>
+                <button onclick="apriSezioneAdminDaSidebar('debiti')" data-admsez="debiti" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📕 Debiti</button>
+                <button onclick="apriSezioneAdminDaSidebar('future')" data-admsez="future" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔮 Spese future</button>
                 <button onclick="apriSezioneAdminDaSidebar('mansionario')" data-admsez="mansionario" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🗓️ Mansionario</button>
+                <button onclick="apriSezioneAdminDaSidebar('piante')" data-admsez="piante" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🌱 Piante e trattamenti</button>
                 <a href="/qr-letti.html" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 block text-center">🔳 QR letti</a>
                 <button onclick="apriSezioneAdminDaSidebar('password')" data-admsez="password" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔑 Password</button>
             </nav>
@@ -271,6 +274,7 @@
                 <button id="admin-logout-btn" onclick="effettuaLogout()" class="hidden text-base font-bold text-slate-500 underline">Esci</button>
                 <button id="admin-forgot-btn" onclick="richiediResetPassword()" class="text-base font-bold text-emerald-700 dark:text-emerald-400 underline">Password dimenticata? Invia mail di reset</button>
                 <p id="admin-forgot-msg" class="hidden text-base text-slate-500 dark:text-slate-400"></p>
+                <p id="admin-riconnessione" class="hidden text-base font-bold text-amber-700 dark:text-amber-300">Connessione assente: questo dispositivo è ricordato, rientro da solo appena torna la rete.</p>
                 <div id="admin-reset-box" class="hidden space-y-3 border-t dark:border-slate-700 pt-4">
                     <p class="text-lg font-bold text-emerald-700 dark:text-emerald-400">Imposta la nuova password</p>
                     <p class="text-base text-slate-500 dark:text-slate-400">Hai aperto il link di reset: inserisci la nuova password qui, poi entra con quella.</p>
@@ -287,7 +291,10 @@
                     <button onclick="mostraSezioneAdmin('ordini')" data-admsez="ordini" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🧾 <span data-i18n="adm_nav_ordini">Ordini</span></button>
                     <button onclick="mostraSezioneAdmin('spese')" data-admsez="spese" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">💸 <span data-i18n="adm_nav_spese">Spese</span></button>
                     <button onclick="mostraSezioneAdmin('broadcast')" data-admsez="broadcast" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📣 <span data-i18n="adm_nav_broadcast">Broadcast</span></button>
+                    <button onclick="mostraSezioneAdmin('debiti')" data-admsez="debiti" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📕 Debiti</button>
+                    <button onclick="mostraSezioneAdmin('future')" data-admsez="future" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔮 Spese future</button>
                     <button onclick="mostraSezioneAdmin('mansionario')" data-admsez="mansionario" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🗓️ Mansionario</button>
+                    <button onclick="mostraSezioneAdmin('piante')" data-admsez="piante" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🌱 Piante</button>
                     <a href="/qr-letti.html" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔳 QR letti</a>
                     <button onclick="mostraSezioneAdmin('password')" data-admsez="password" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔑 Password</button>
                 </div>
@@ -334,6 +341,41 @@
                 </div>
 
                 <div id="adm-sec-vendite" class="sezione-adm space-y-6 hidden">
+                <!-- CASSA (solo admin). Link diretto e QR attaccato alla cassa: /#cassa -->
+                <div id="cassa-box" class="scroll-mt-24 bg-white dark:bg-slate-800 border-2 border-emerald-500 rounded-2xl p-4 space-y-3">
+                    <h4 class="font-black text-emerald-700 dark:text-emerald-400">💶 Cassa</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Deve essere sempre uguale ai soldi veri: ogni vendita, spesa, prelievo o versamento si segna subito. Se non torna, tocca ✏️ e scrivi la cifra contata.</p>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-emerald-50 dark:bg-slate-700 p-3 rounded-2xl">
+                            <span class="block text-xs text-slate-400 font-bold">Contanti</span>
+                            <button type="button" onclick="modificaCassa('cassa')" aria-label="Correggi i contanti" class="text-2xl font-black text-emerald-600"><span id="cassa-contanti">…</span> <span class="text-sm">✏️</span></button>
+                        </div>
+                        <div class="bg-sky-50 dark:bg-slate-700 p-3 rounded-2xl">
+                            <span class="block text-xs text-slate-400 font-bold">PayPal</span>
+                            <button type="button" onclick="modificaCassa('paypal')" aria-label="Correggi il saldo PayPal" class="text-2xl font-black text-sky-600"><span id="cassa-paypal">…</span> <span class="text-sm">✏️</span></button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="vaiAVendita()" class="bg-emerald-600 text-white text-base font-bold py-3 rounded-2xl shadow">➕ Vendita</button>
+                        <button type="button" onclick="vaiASpesa()" class="bg-amber-600 text-white text-base font-bold py-3 rounded-2xl shadow">➖ Spesa</button>
+                        <button type="button" onclick="apriMovimentoCassa('prelievo')" class="bg-rose-600 text-white text-base font-bold py-3 rounded-2xl shadow">💸 Prelievo</button>
+                        <button type="button" onclick="apriMovimentoCassa('versamento')" class="bg-sky-600 text-white text-base font-bold py-3 rounded-2xl shadow">💰 Versamento</button>
+                    </div>
+                    <div id="mov-form" class="hidden grid grid-cols-2 gap-2 bg-slate-50 dark:bg-slate-700/50 p-3 rounded-2xl">
+                        <p id="mov-titolo" class="col-span-2 font-bold text-slate-700 dark:text-slate-200"></p>
+                        <select id="mov-conto" aria-label="Quale cassa" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="contanti">Contanti</option><option value="paypal">PayPal</option></select>
+                        <input type="number" id="mov-importo" placeholder="Importo (€)" min="0" step="0.01" inputmode="decimal" aria-label="Importo" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="mov-chi" aria-label="Chi lo fa" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="Gabbo">Gabbo</option><option value="Aspe">Aspe</option><option value="Tom">Tom</option><option value="Zanna">Zanna</option></select>
+                        <input type="text" id="mov-motivo" maxlength="200" placeholder="Motivo (es. resto, banca)" aria-label="Motivo" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="button" onclick="salvaMovimentoCassa(this)" class="bg-emerald-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">Salva</button>
+                        <button type="button" onclick="chiudiMovimentoCassa()" class="bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-100 text-base font-bold py-3 rounded-2xl">Annulla</button>
+                    </div>
+                    <p id="mov-warning" class="hidden text-sm font-bold text-amber-600 dark:text-amber-400"></p>
+                    <div>
+                        <h5 class="font-bold text-slate-600 dark:text-slate-300 mb-1">Ultimi prelievi e versamenti</h5>
+                        <div id="mov-lista" class="space-y-1 text-sm"></div>
+                    </div>
+                </div>
                 <!-- Vendite (solo admin) -->
                 <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-2xl space-y-4 border dark:border-slate-600">
                     <h4 class="font-black text-emerald-700 dark:text-emerald-400" data-i18n="sales_title">💰 Vendite</h4>
@@ -349,6 +391,7 @@
                         </select>
                         <input type="number" id="v-prezzo" data-i18n-ph="sales_price" placeholder="Prezzo unitario (€)" min="0" step="0.01" inputmode="decimal" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
                         <input type="text" id="v-note" data-i18n-ph="sales_notes" placeholder="Note (facoltative)" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="v-pagamento" aria-label="Pagato con" class="col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="contanti">💶 Pagato in contanti</option><option value="paypal">🅿️ Pagato con PayPal</option></select>
                     </div>
                     <button onclick="aggiungiVendita(this)" class="w-full bg-emerald-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50" data-i18n="sales_add">➕ Aggiungi vendita</button>
 
@@ -511,15 +554,7 @@
                 <div id="adm-sec-spese" class="sezione-adm space-y-6 hidden">
 <!-- Spese condivise (solo admin) -->
                 <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-2xl space-y-4 border dark:border-slate-600">
-                    <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 space-y-2">
-                    <h5 class="font-black text-amber-800 dark:text-amber-300">📸 Riepilogo Splitwise 01/11/2026 (da screenshot)</h5>
-                    <p class="text-base">Totale gruppo: <b>4.654,30 €</b> · Quota Gabbo: <b>2.069,96 €</b></p>
-                    <p class="text-base">Saldi: Gabbo deve ricevere <b>551,04 €</b> · Aspe deve <b>556,14 €</b> · Tom deve ricevere <b>5,10 €</b> · Zanna <b>0 €</b></p>
-                    <p class="text-base">Debiti semplificati: Aspe deve <b>551,04 €</b> a Gabbo · Aspe deve <b>5,10 €</b> a Tom</p>
-                    <p class="text-base">Pagato Gabbo derivato (quota + saldo): <b>2.621,00 €</b></p>
-                    <p class="text-base">Aspe + Tom insieme: pagato <b>2.033,30 €</b>, quota <b>2.584,34 €</b> — la divisione singola Aspe/Tom non è presente negli screenshot, quindi non è inventata.</p>
-                    <p class="text-sm text-slate-500">Snapshot di sola lettura: non modifica il calcolo delle righe spese qui sotto e non va sommato a quelle righe.</p>
-                    </div>
+                    <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-slate-700 rounded-xl px-3 py-2">Dal 12/12/2026 tutte le spese sono divise al 25% tra Gabbo, Aspe, Tom e Zanna (tranne «Corso» e «Viti e tubo per moto», rimaste com'erano). Chi deve a chi: scheda 📕 Debiti.</p>
 <h4 class="font-black text-emerald-700 dark:text-emerald-400" data-i18n="sp_title">💸 Spese condivise</h4>
                     <p id="spese-cloud-warning" class="hidden text-sm font-bold text-amber-600 dark:text-amber-400" data-i18n="sp_cloud_off">☁️ Dati cloud non disponibili: le spese restano salvate solo su questo dispositivo.</p>
 
@@ -610,25 +645,25 @@
                         <div class="space-y-2">
                             <div class="flex items-center gap-2">
                                 <span class="w-16 text-base text-slate-700 dark:text-slate-200">Gabbo</span>
-                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Gabbo" placeholder="0" value="45" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
+                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Gabbo" placeholder="0" value="25" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
                                 <span class="text-base text-slate-400">%</span>
                                 <span class="sp-pct-euro ml-auto text-base font-bold text-slate-600 dark:text-slate-300" data-membro="Gabbo"></span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-16 text-base text-slate-700 dark:text-slate-200">Aspe</span>
-                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Aspe" placeholder="0" value="27.5" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
+                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Aspe" placeholder="0" value="25" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
                                 <span class="text-base text-slate-400">%</span>
                                 <span class="sp-pct-euro ml-auto text-base font-bold text-slate-600 dark:text-slate-300" data-membro="Aspe"></span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-16 text-base text-slate-700 dark:text-slate-200">Tom</span>
-                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Tom" placeholder="0" value="27.5" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
+                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Tom" placeholder="0" value="25" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
                                 <span class="text-base text-slate-400">%</span>
                                 <span class="sp-pct-euro ml-auto text-base font-bold text-slate-600 dark:text-slate-300" data-membro="Tom"></span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-16 text-base text-slate-700 dark:text-slate-200">Zanna</span>
-                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Zanna" placeholder="0" value="0" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
+                                <input type="number" class="sp-pct-input w-24 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" data-membro="Zanna" placeholder="0" value="25" min="0" max="100" step="0.01" inputmode="decimal" oninput="aggiornaPctUI()">
                                 <span class="text-base text-slate-400">%</span>
                                 <span class="sp-pct-euro ml-auto text-base font-bold text-slate-600 dark:text-slate-300" data-membro="Zanna"></span>
                             </div>
@@ -744,43 +779,17 @@
                     </div>
 
 
-                    <!-- SPESE PREVISTE (solo admin): tabella Supabase orto_spese_previste -->
-                    <div id="spv-box" class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
-                        <h5 class="font-black text-indigo-700 dark:text-indigo-300">🔮 Spese previste</h5>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Cose da comprare/pagare in futuro, con il mese indicativo. Non entrano nei conti finché non diventano spese vere.</p>
-                        <p id="spv-warning" class="hidden text-sm font-bold text-amber-600 dark:text-amber-400"></p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div class="col-span-2">
-                                <label for="spv-descrizione" class="block text-xs text-slate-400 font-bold mb-1">Per cosa</label>
-                                <input type="text" id="spv-descrizione" maxlength="200" placeholder="Es. Semi primavera, faretti serra…" class="w-full text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                            </div>
-                            <input type="number" id="spv-importo" placeholder="Importo stimato (€)" min="0" step="0.01" inputmode="decimal" aria-label="Importo stimato" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                            <input type="month" id="spv-mese" aria-label="Mese previsto" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                        </div>
-                        <button onclick="aggiungiSpesaPrevista(this)" class="w-full bg-indigo-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">➕ Aggiungi spesa prevista</button>
-                        <div class="grid grid-cols-2 gap-2 text-center">
-                            <div class="bg-indigo-50 dark:bg-slate-700 p-3 rounded-2xl">
-                                <span class="block text-xs text-slate-400 font-bold">Totale previsto</span>
-                                <span id="spv-totale" class="text-2xl font-black text-indigo-600 dark:text-indigo-300">0.00 €</span>
-                            </div>
-                            <div class="bg-emerald-50 dark:bg-slate-700 p-3 rounded-2xl">
-                                <span class="block text-xs text-slate-400 font-bold">Cassa dopo le spese previste</span>
-                                <span id="spv-cassa-dopo" class="text-2xl font-black text-emerald-600">—</span>
-                            </div>
-                        </div>
-                        <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                            <input type="checkbox" id="spv-mostra-fatte" onchange="renderSpesePreviste()" class="accent-emerald-600"> Mostra anche quelle già fatte
-                        </label>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead><tr class="text-left text-slate-400">
-                                    <th class="px-3 py-2">Mese</th><th class="px-3 py-2">Per cosa</th><th class="px-3 py-2">Importo</th><th class="px-3 py-2">Stato</th><th class="px-3 py-2"></th>
-                                </tr></thead>
-                                <tbody id="spv-tbody"></tbody>
-                            </table>
-                        </div>
+                    <div class="flex gap-2">
+                        <button onclick="esportaCSVSpese()" class="flex-1 bg-slate-600 hover:bg-slate-700 text-white text-base font-bold py-3 rounded-2xl shadow" data-i18n="sp_export_csv">📥 Esporta CSV spese</button>
                     </div>
-
+                </div>
+                </div>
+                <div id="adm-sec-debiti" class="sezione-adm space-y-6 hidden">
+                    <div class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                        <h5 class="font-black text-slate-700 dark:text-slate-200">🤝 Debiti tra soci (spese divise)</h5>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Chi deve dare soldi a chi per pareggiare le spese condivise. Si aggiorna da solo con le spese e i rimborsi.</p>
+                        <div id="deb-soci-list" class="space-y-2"></div>
+                    </div>
                     <!-- DEBITOI AZIENDALI (solo admin): tabella Supabase orto_debiti_crediti, tipo='debito' -->
                     <div id="dc-debito-box" class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
                         <h5 class="font-black text-red-700 dark:text-red-400">📕 Debiti dell'azienda</h5>
@@ -815,21 +824,94 @@
                             </table>
                         </div>
                     </div>
-                    <div class="flex gap-2">
-                        <button onclick="esportaCSVSpese()" class="flex-1 bg-slate-600 hover:bg-slate-700 text-white text-base font-bold py-3 rounded-2xl shadow" data-i18n="sp_export_csv">📥 Esporta CSV spese</button>
-                    </div>
                 </div>
+                <div id="adm-sec-future" class="sezione-adm space-y-6 hidden">
+                    <!-- SPESE PREVISTE (solo admin): tabella Supabase orto_spese_previste -->
+                    <div id="spv-box" class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                        <h5 class="font-black text-indigo-700 dark:text-indigo-300">🔮 Spese future</h5>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Cose da comprare o pagare, una tantum o ricorrenti (costi fissi). Quando una spesa è fatta si scrive quanto è costata davvero: il confronto con la stima migliora i preventivi degli anni dopo. Non entrano nei conti finché non diventano spese vere.</p>
+                        <p id="spv-warning" class="hidden text-sm font-bold text-amber-600 dark:text-amber-400"></p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="col-span-2">
+                                <label for="spv-descrizione" class="block text-xs text-slate-400 font-bold mb-1">Per cosa</label>
+                                <input type="text" id="spv-descrizione" maxlength="200" placeholder="Es. Semi primavera, faretti serra…" class="w-full text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <input type="number" id="spv-importo" placeholder="Stima € (vuoto = da stimare)" min="0" step="0.01" inputmode="decimal" aria-label="Importo stimato" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="month" id="spv-mese" aria-label="Mese previsto" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <select id="spv-tipo" aria-label="Tipo di spesa" class="col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"><option value="una_tantum">Una tantum</option><option value="mensile">Ricorrente ogni mese (costo fisso)</option><option value="annuale">Ricorrente ogni anno (costo fisso)</option></select>
+                        </div>
+                        <button onclick="aggiungiSpesaPrevista(this)" class="w-full bg-indigo-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">➕ Aggiungi spesa prevista</button>
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div class="bg-indigo-50 dark:bg-slate-700 p-3 rounded-2xl">
+                                <span class="block text-xs text-slate-400 font-bold">Totale previsto</span>
+                                <span id="spv-totale" class="text-2xl font-black text-indigo-600 dark:text-indigo-300">0.00 €</span>
+                            </div>
+                            <div class="bg-emerald-50 dark:bg-slate-700 p-3 rounded-2xl">
+                                <span class="block text-xs text-slate-400 font-bold">Cassa dopo le spese previste</span>
+                                <span id="spv-cassa-dopo" class="text-2xl font-black text-emerald-600">—</span>
+                            </div>
+                        </div>
+                        <p id="spv-riepilogo" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                        <h6 class="font-bold text-slate-700 dark:text-slate-200 pt-2">🛒 Spese programmate (una tantum)</h6>
+                        <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                            <input type="checkbox" id="spv-mostra-fatte" onchange="renderSpesePreviste()" class="accent-emerald-600"> Mostra anche quelle già fatte
+                        </label>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead><tr class="text-left text-slate-400">
+                                    <th class="px-3 py-2">Mese</th><th class="px-3 py-2">Per cosa</th><th class="px-3 py-2">Stima</th><th class="px-3 py-2">Speso davvero</th><th class="px-3 py-2">Stato</th><th class="px-3 py-2"></th>
+                                </tr></thead>
+                                <tbody id="spv-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div id="costi-fissi-box" class="space-y-2 pt-2">
+                            <h6 class="font-bold text-slate-700 dark:text-slate-200">🔁 Costi fissi (abbonamenti, bollette, rinnovi)</h6>
+                            <p id="cf-totale" class="text-sm font-bold text-indigo-700 dark:text-indigo-300"></p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead><tr class="text-left text-slate-400">
+                                        <th class="px-3 py-2">Prossima</th><th class="px-3 py-2">Per cosa</th><th class="px-3 py-2">Stima</th><th class="px-3 py-2">Ultima pagata</th><th class="px-3 py-2">Stato</th><th class="px-3 py-2"></th>
+                                    </tr></thead>
+                                    <tbody id="cf-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="adm-sec-piante" class="sezione-adm space-y-6 hidden">
+                    <div class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                        <h5 class="font-black text-emerald-700 dark:text-emerald-400">🌱 Cosa c'è piantato adesso</h5>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Preso dalla mappa dei letti: si aggiorna quando cambiano le strisce.</p>
+                        <div id="piante-attuali" class="space-y-3"></div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
+                        <h5 class="font-black text-amber-700 dark:text-amber-400">🧪 Trattamenti</h5>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Quali trattamenti servono, quando e per cosa. Condiviso tra tutti (salvato sul cloud).</p>
+                        <div id="tratt-testo" class="text-base whitespace-pre-line break-words text-slate-700 dark:text-slate-200"></div>
+                        <textarea id="tratt-input" rows="8" maxlength="8000" aria-label="Testo trattamenti" class="hidden w-full text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        <div class="flex gap-2">
+                            <button id="tratt-modifica-btn" type="button" onclick="modificaTrattamenti()" class="flex-1 bg-slate-600 text-white text-base font-bold py-3 rounded-2xl shadow">✏️ Modifica</button>
+                            <button id="tratt-salva-btn" type="button" onclick="salvaTrattamenti(this)" class="hidden flex-1 bg-emerald-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">💾 Salva</button>
+                        </div>
+                    </div>
                 </div>
                 <div id="adm-sec-mansionario" class="sezione-adm space-y-6 hidden">
                 <!-- LISTA LAVORI ORTO (condivisa sul cloud: orto_config chiave lista_lavori). Link diretto: /#lavori -->
                 <div id="lav-box" class="scroll-mt-24 bg-white dark:bg-slate-800 border dark:border-slate-600 rounded-2xl p-4 space-y-3">
-                    <h4 class="font-black text-emerald-700 dark:text-emerald-400">📋 Lista lavori orto</h4>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Lavori da fare, condivisi tra tutti (salvati sul cloud). Spunta quando è fatto.</p>
+                    <h4 class="font-black text-emerald-700 dark:text-emerald-400">📋 Lavori del mese</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Lavori divisi per mese, con le ore e le persone che servono: ognuno li fa quando vuole durante il mese. Si decidono alla riunione mensile. Condivisi tra tutti (salvati sul cloud): spunta quando è fatto, ✏️ per cambiare mese, ore o persone.</p>
+                    <div class="flex flex-wrap items-center gap-2 bg-emerald-50 dark:bg-slate-700 rounded-2xl px-3 py-2">
+                        <span id="lav-riunioni" class="flex-1 min-w-0 text-base font-bold text-emerald-800 dark:text-emerald-300"></span>
+                        <button type="button" onclick="lavAggiungiRiunione()" class="text-sm font-bold text-emerald-700 dark:text-emerald-300 underline shrink-0">➕ Riunione</button>
+                    </div>
                     <p id="lav-stato" class="text-sm font-bold text-slate-600 dark:text-slate-300"></p>
                     <div id="lav-lista" class="space-y-4"></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <input type="text" id="lav-testo" maxlength="160" placeholder="Nuovo lavoro" class="sm:col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
-                        <select id="lav-gruppo" aria-label="Quando" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <input type="text" id="lav-testo" maxlength="160" placeholder="Nuovo lavoro" class="col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="lav-gruppo" aria-label="Quando" class="col-span-2 text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                        <input type="number" id="lav-ore" min="0" step="0.5" inputmode="decimal" placeholder="Ore (stima)" aria-label="Ore di lavoro" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" id="lav-persone" min="1" step="1" inputmode="numeric" placeholder="Persone" aria-label="Persone che servono" class="text-base border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <button onclick="lavAggiungi(this)" class="w-full bg-emerald-600 text-white text-base font-bold py-3 rounded-2xl shadow disabled:opacity-50">➕ Aggiungi lavoro</button>
                     <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
@@ -3308,10 +3390,13 @@
             if (nome === 'ordini' && typeof renderOrdiniAdmin === 'function') renderOrdiniAdmin();
             if (nome === 'spese' && typeof renderSpese === 'function') renderSpese();
             if ((nome === 'spese' || nome === 'vendite') && typeof caricaDebitiCrediti === 'function') caricaDebitiCrediti();
+            if (nome === 'future' && typeof caricaCassa === 'function' && !cassaCaricata) caricaCassa();
             if (nome === 'broadcast' && typeof renderBroadcast === 'function') renderBroadcast();
             if (nome === 'mansionario' && typeof mans_render === 'function') mans_render();
             if (nome === 'mansionario' && typeof caricaListaLavori === 'function') caricaListaLavori();
-            if (nome === 'spese' && typeof caricaSpesePreviste === 'function') caricaSpesePreviste();
+            if (nome === 'future' && typeof caricaSpesePreviste === 'function') caricaSpesePreviste();
+            if (nome === 'debiti' && typeof caricaDebitiCrediti === 'function') { caricaDebitiCrediti(); renderDebitiSoci(); }
+            if (nome === 'piante' && typeof renderPiante === 'function') { renderPiante(); caricaTrattamenti(); }
         };
 
         window.mostraHome = function(daHistory) {
@@ -4432,10 +4517,30 @@
             if (__adminTimerRinnovo) clearTimeout(__adminTimerRinnovo);
             __adminTimerRinnovo = setTimeout(function() { if (isAdminLoggedIn) rinnovaSessioneAdmin(); }, Math.max(30, sec - 120) * 1000);
         }
-        async function rinnovaSessioneAdmin() {
+        // Esito dell'ultimo rinnovo: 'ok' | 'rete' (nessuna risposta: il dispositivo resta
+        // ricordato) | 'invalido' (refresh rifiutato: serve un nuovo login) | 'assente'.
+        let adminEsitoRinnovo = 'assente';
+        // Un solo rinnovo alla volta: il refresh token di Supabase vale una volta sola, e
+        // due richieste insieme (timer + ritorno in primo piano, o due schede) ne
+        // bruciavano uno e su alcuni telefoni il sito chiedeva di nuovo il login.
+        let __rinnovoInCorso = null;
+        function rinnovaSessioneAdmin() {
+            if (__rinnovoInCorso) return __rinnovoInCorso;
+            const esegui = function() { return rinnovaSessioneAdminOra(); };
+            let p;
+            try {
+                p = (navigator.locks && navigator.locks.request) ? navigator.locks.request('orto_admin_refresh', esegui) : esegui();
+            } catch (e) { p = esegui(); }
+            __rinnovoInCorso = Promise.resolve(p).catch(function() { adminEsitoRinnovo = 'rete'; return false; })
+                .finally(function() { __rinnovoInCorso = null; });
+            return __rinnovoInCorso;
+        }
+        async function rinnovaSessioneAdminOra() {
             let rt = null;
             try { rt = localStorage.getItem('orto_admin_refresh'); } catch(e) {}
-            if (!rt) return false;
+            if (!rt) { adminEsitoRinnovo = 'assente'; return false; }
+            // Un'altra scheda ha appena rinnovato: il token di sessione e' gia' fresco.
+            if (adminAccessToken && adminTokenScade && Date.now() < adminTokenScade - 150000) { adminEsitoRinnovo = 'ok'; return true; }
             try {
                 const res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
                     method: 'POST',
@@ -4444,18 +4549,33 @@
                 });
                 const data = await res.json().catch(function() { return {}; });
                 if (!res.ok || !data.access_token) {
-                    if (res.status === 400 || res.status === 401 || res.status === 403) { try { localStorage.removeItem('orto_admin_refresh'); } catch(e) {} }
+                    if (res.status === 400 || res.status === 401 || res.status === 403) {
+                        // Solo se nel frattempo nessun'altra scheda l'ha gia' sostituito
+                        let ora = null;
+                        try { ora = localStorage.getItem('orto_admin_refresh'); } catch(e) {}
+                        if (ora && ora !== rt) { adminEsitoRinnovo = 'rete'; return false; }
+                        try { localStorage.removeItem('orto_admin_refresh'); } catch(e) {}
+                        adminEsitoRinnovo = 'invalido';
+                    } else {
+                        adminEsitoRinnovo = 'rete'; // 5xx, 429...: problema del server, non del dispositivo
+                    }
                     return false;
                 }
                 salvaSessioneAdmin(data);
+                adminEsitoRinnovo = 'ok';
                 return true;
             } catch (e) {
-                return false; // rete assente: il dispositivo resta ricordato
+                adminEsitoRinnovo = 'rete'; // rete assente: il dispositivo resta ricordato
+                return false;
             }
         }
         document.addEventListener('visibilitychange', function() {
-            if (document.visibilityState === 'visible' && isAdminLoggedIn && Date.now() > adminTokenScade - 120000) rinnovaSessioneAdmin();
+            if (document.visibilityState !== 'visible') return;
+            if (isAdminLoggedIn && Date.now() > adminTokenScade - 120000) rinnovaSessioneAdmin();
+            else if (!isAdminLoggedIn) riprovaRipristinoAdmin();
         });
+        window.addEventListener('online', function() { if (!isAdminLoggedIn) riprovaRipristinoAdmin(); });
+        window.addEventListener('pageshow', function(e) { if (e.persisted && !isAdminLoggedIn) riprovaRipristinoAdmin(); });
 
         window.toggleAdminLogin = function() {
             if (document.getElementById('admin-panel').classList.contains('hidden')) mostraAdminView();
@@ -4485,6 +4605,8 @@
                 salvaSessioneAdmin(data);
                 salvaCredenzialiAdmin(email, password);
                 isAdminLoggedIn = true;
+                adminEsitoRinnovo = 'ok';
+                segnalaRiconnessione();
                 document.getElementById('admin-auth-box').classList.add('hidden');
                 document.getElementById('admin-dashboard-content').classList.remove('hidden');
                 aggiornaSidebarAdmin();
@@ -4498,6 +4620,7 @@
                 renderVendite();
                 renderSpese();
                 if (location.hash === '#lavori') { mostraSezioneAdmin('mansionario'); setTimeout(lavScrolla, 300); }
+                if (location.hash === '#cassa') { mostraSezioneAdmin('vendite'); setTimeout(cassaScrolla, 300); }
                 showToast(t('toast_admin_ok'), 'success');
             } catch (e) {
                 showToast('Login fallito: rete non disponibile', 'error');
@@ -4511,6 +4634,8 @@
             adminAccessToken = null;
             isAdminLoggedIn = false;
             if (__adminTimerRinnovo) { clearTimeout(__adminTimerRinnovo); __adminTimerRinnovo = null; }
+            if (__riprovaTimer) { clearTimeout(__riprovaTimer); __riprovaTimer = null; }
+            adminEsitoRinnovo = 'assente';
             try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {}
             try { localStorage.removeItem('orto_admin_refresh'); } catch(e) {}
             if (tokVecchio) { try { fetch(SUPABASE_URL + '/auth/v1/logout?scope=local', { method: 'POST', headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + tokVecchio } }).catch(function() {}); } catch(e) {} }
@@ -4627,30 +4752,74 @@
                 const rb = document.getElementById('admin-reset-box');
                 if (rb) rb.classList.remove('hidden');
             }
-            if (!adminAccessToken && !(await rinnovaSessioneAdmin())) return;
+            return await verificaSessioneAdmin();
+        }
+        // true = dentro; false = serve login (o rete assente: allora riprova da solo)
+        async function verificaSessioneAdmin() {
+            if (isAdminLoggedIn) return true;
+            if (!adminAccessToken && !(await rinnovaSessioneAdmin())) { segnalaRiconnessione(); return false; }
             try {
                 let res = await fetch(SUPABASE_URL + '/auth/v1/user', {
                     headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + adminAccessToken }
                 });
                 if (!res.ok) {
-                    adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {}
-                    if (!(await rinnovaSessioneAdmin())) return;
+                    const giaRete = res.status >= 500 || res.status === 429;
+                    if (!giaRete) { adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {} }
+                    if (giaRete || !(await rinnovaSessioneAdmin())) { if (giaRete) adminEsitoRinnovo = 'rete'; segnalaRiconnessione(); return false; }
                     res = await fetch(SUPABASE_URL + '/auth/v1/user', {
                         headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + adminAccessToken }
                     });
-                    if (!res.ok) { adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {} return; }
+                    if (!res.ok) {
+                        if (res.status >= 500 || res.status === 429) adminEsitoRinnovo = 'rete';
+                        else { adminAccessToken = null; try { sessionStorage.removeItem('orto_admin_token'); } catch(e) {} }
+                        segnalaRiconnessione(); return false;
+                    }
                 }
                 if (!adminTokenScade) rinnovaSessioneAdmin(); // scadenza ignota: rinnova in background
                 isAdminLoggedIn = true;
+                segnalaRiconnessione();
                 const authBox = document.getElementById('admin-auth-box');
                 const dash = document.getElementById('admin-dashboard-content');
                 if (authBox) authBox.classList.add('hidden');
                 if (dash) dash.classList.remove('hidden');
                 caricaCassa();
+                return true;
             } catch (e) {
-                adminAccessToken = null;
+                adminEsitoRinnovo = 'rete'; // fetch fallita: rete assente, il dispositivo resta ricordato
+                segnalaRiconnessione();
+                return false;
             }
-        };
+        }
+        // Rete assente all'apertura con dispositivo ricordato: niente richiesta di login,
+        // si riprova da solo (5 s, 15 s, 30 s, poi ogni minuto, e al ritorno della rete).
+        let __riprovaTimer = null, __riprovaN = 0, __riprovaInCorso = false;
+        function dispositivoRicordato() {
+            try { return !!localStorage.getItem('orto_admin_refresh'); } catch(e) { return false; }
+        }
+        function segnalaRiconnessione() {
+            const attesa = !isAdminLoggedIn && adminEsitoRinnovo === 'rete' && dispositivoRicordato();
+            const el = document.getElementById('admin-riconnessione');
+            if (el) el.classList.toggle('hidden', !attesa);
+            if (__riprovaTimer) { clearTimeout(__riprovaTimer); __riprovaTimer = null; }
+            if (!attesa) { __riprovaN = 0; return; }
+            const ritardi = [5000, 15000, 30000];
+            const ms = __riprovaN < ritardi.length ? ritardi[__riprovaN] : 60000;
+            __riprovaN++;
+            __riprovaTimer = setTimeout(riprovaRipristinoAdmin, ms);
+        }
+        async function riprovaRipristinoAdmin() {
+            if (isAdminLoggedIn || __riprovaInCorso || !dispositivoRicordato()) return;
+            __riprovaInCorso = true;
+            try {
+                if (await verificaSessioneAdmin()) {
+                    aggiornaSidebarAdmin();
+                    renderMappa();
+                    renderHomeProducts();
+                    await sincronizzaCloud();
+                    try { renderVendite(); renderSpese(); aggiornaDashboardAdmin(); } catch(e) {}
+                }
+            } finally { __riprovaInCorso = false; }
+        }
 
         window.salvaBoxOrto = function() {
             const nuovoBox = (document.getElementById('admin-box-content').value || '').trim();
@@ -4822,6 +4991,8 @@
                 prezzo_unitario: prezzo,
                 note: (noteEl.value || '').trim()
             };
+            const pagEl = document.getElementById('v-pagamento');
+            if (pagEl && pagEl.value === 'paypal') payload.pagamento = 'paypal';
             const salvaLocale = () => {
                 const loc = Object.assign({ id: 'loc_' + Date.now(), totale: quantita * prezzo, created_at: new Date().toISOString() }, payload);
                 vendite.unshift(loc);
@@ -4834,7 +5005,10 @@
                     body: JSON.stringify(payload)
                 });
                 if (res && res[0]) vendite.unshift(res[0]);
-                else {
+                else if (payload.pagamento && /pagamento/i.test(sbUltimoErrore || '')) {
+                    showToast('PayPal non ancora attivo sul cloud: vendita NON salvata', 'error');
+                    return;
+                } else {
                     // POST cloud fallita (rete/RLS/validazione): salvo in locale e
                     // mostro il banner "solo su questo dispositivo" invece del silenzio.
                     cloudScritturaFallita = true;
@@ -4844,6 +5018,7 @@
                 salvaLocale();
             }
             prodEl.value = ''; qtaEl.value = ''; przEl.value = ''; noteEl.value = '';
+            if (pagEl) pagEl.value = 'contanti';
             dataEl.value = oggiLocaleISO();
             renderVendite();
             showToast(t('sales_added'), 'success');
@@ -5065,7 +5240,7 @@
                     tb.innerHTML = lista.map(v =>
                         '<tr class="border-t dark:border-slate-600">' +
                         '<td class="px-3 py-2 whitespace-nowrap">' + escapeHtml(formattaDataISO(v.data)) + '</td>' +
-                        '<td class="px-3 py-2 font-bold">' + escapeHtml(v.prodotto) + '</td>' +
+                        '<td class="px-3 py-2 font-bold">' + escapeHtml(v.prodotto) + (venditaPaypal(v) ? ' <span class="text-xs font-bold text-sky-600">PayPal</span>' : '') + '</td>' +
                         '<td class="px-3 py-2 whitespace-nowrap">' + escapeHtml(String(v.quantita)) + ' ' + escapeHtml(v.unita || '') + '</td>' +
                         '<td class="px-3 py-2 whitespace-nowrap">' + escapeHtml(euro(v.prezzo_unitario)) + '</td>' +
                         '<td class="px-3 py-2 whitespace-nowrap font-bold text-emerald-600 dark:text-emerald-400">' + escapeHtml(euro(totaleVendita(v))) + '</td>' +
@@ -5488,34 +5663,141 @@
             const righe = await sb('orto_cassa?select=*');
             if (!righe) {
                 const manca = /orto_cassa|PGRST205|schema cache/i.test(sbUltimoErrore || '');
-                setText('adm-cassa', '—'); setText('adm-ricavi', '—');
+                setText('adm-cassa', '—'); setText('adm-ricavi', '—'); setText('cassa-contanti', '—'); setText('cassa-paypal', '—');
                 setText('adm-ricavi-nota', manca ? 'Tabella cassa da creare su Supabase' : 'Non disponibile');
                 return;
             }
             cassaDati = {}; righe.forEach(function(r) { cassaDati[r.chiave] = r; });
             cassaCaricata = true;
+            await caricaMovimentiCassa();
             renderCassa();
         }
+        // Prelievi e versamenti (tabella orto_cassa_movimenti, solo admin)
+        let movimentiCassa = [];
+        let movStato = 'non_caricato'; // 'ok' | 'mancante' | 'errore'
+        async function caricaMovimentiCassa() {
+            const r = await sb('orto_cassa_movimenti?select=*&order=created_at.desc&order=id.desc&limit=500');
+            if (Array.isArray(r)) { movimentiCassa = r; movStato = 'ok'; }
+            else if (/orto_cassa_movimenti|PGRST205|schema cache/i.test(sbUltimoErrore || '')) { movimentiCassa = []; movStato = 'mancante'; }
+            else movStato = 'errore';
+            renderMovimentiCassa();
+        }
+        function venditaPaypal(v) { return String((v && v.pagamento) || '').toLowerCase() === 'paypal'; }
+        function renderMovimentiCassa() {
+            const box = document.getElementById('mov-lista');
+            const warn = document.getElementById('mov-warning');
+            let msg = '';
+            if (movStato === 'mancante') msg = '☁️ Prelievi e versamenti non ancora attivi sul cloud (security/2026-12-13-cassa-paypal-spese-future.sql).';
+            else if (movStato === 'errore') msg = '☁️ Cloud non raggiungibile: movimenti non aggiornati, riprova tra poco.';
+            if (warn) { warn.textContent = msg; warn.classList.toggle('hidden', !msg); }
+            if (!box) return;
+            const ultimi = (movimentiCassa || []).slice(0, 15);
+            if (!ultimi.length) { box.innerHTML = '<p class="text-slate-400">Nessun movimento.</p>'; return; }
+            box.innerHTML = ultimi.map(function(m) {
+                const id = escapeAttr(String(m.id));
+                const prel = m.tipo === 'prelievo';
+                return '<div class="flex items-center gap-2 border-t dark:border-slate-600 pt-1">'
+                    + '<span class="whitespace-nowrap text-slate-400">' + escapeHtml(formattaDataISO(m.data || String(m.created_at || '').slice(0, 10))) + '</span>'
+                    + '<span class="flex-1 min-w-0 break-words">' + (prel ? '💸 Prelievo' : '💰 Versamento') + ' ' + (m.conto === 'paypal' ? 'PayPal' : 'contanti')
+                    + (m.chi ? ' · ' + escapeHtml(m.chi) : '') + (m.motivo ? ' · ' + escapeHtml(m.motivo) : '') + '</span>'
+                    + '<span class="whitespace-nowrap font-bold ' + (prel ? 'text-rose-600' : 'text-emerald-600') + '">' + (prel ? '−' : '+') + escapeHtml(euroDaCents(Number(m.importo_cents) || 0)) + '</span>'
+                    + '<button data-mov-id="' + id + '" onclick="eliminaMovimentoCassa(this.dataset.movId)" aria-label="Elimina movimento" class="text-red-500 font-bold px-1">✕</button></div>';
+            }).join('');
+        }
+        window.apriMovimentoCassa = function(tipo) {
+            const f = document.getElementById('mov-form');
+            if (!f) return;
+            f.dataset.tipo = tipo;
+            setText('mov-titolo', tipo === 'prelievo' ? '💸 Soldi tolti dalla cassa' : '💰 Soldi messi in cassa');
+            f.classList.remove('hidden');
+            const i = document.getElementById('mov-importo');
+            if (i) { i.value = ''; try { i.focus(); } catch(e) {} }
+        };
+        window.chiudiMovimentoCassa = function() { const f = document.getElementById('mov-form'); if (f) f.classList.add('hidden'); };
+        window.salvaMovimentoCassa = async function(btn) {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const f = document.getElementById('mov-form');
+            const tipo = f && f.dataset.tipo === 'prelievo' ? 'prelievo' : 'versamento';
+            const conto = (document.getElementById('mov-conto') || {}).value === 'paypal' ? 'paypal' : 'contanti';
+            const cents = Math.round(parseFloat(String((document.getElementById('mov-importo') || {}).value || '').replace(',', '.')) * 100);
+            const chi = (document.getElementById('mov-chi') || {}).value || '';
+            const motivo = String((document.getElementById('mov-motivo') || {}).value || '').trim().slice(0, 200);
+            if (!(cents > 0)) { showToast('Scrivi l\'importo.', 'error'); return; }
+            const saldo = conto === 'paypal' ? cassaPaypalCents : cassaAttualeCents;
+            if (tipo === 'prelievo' && saldo != null && cents > saldo && !confirm('Il prelievo è più alto di quello che risulta in cassa (' + euroDaCents(saldo) + '). Salvare lo stesso?')) return;
+            if (btn) btn.disabled = true;
+            try {
+                const res = await sb('orto_cassa_movimenti', {
+                    method: 'POST',
+                    headers: { 'Prefer': 'return=representation' },
+                    body: JSON.stringify({ data: oggiLocaleISO(), tipo: tipo, conto: conto, importo_cents: cents, chi: chi, motivo: motivo || null })
+                });
+                if (res && res[0]) {
+                    movimentiCassa.unshift(res[0]); movStato = 'ok';
+                    const m = document.getElementById('mov-motivo'); if (m) m.value = '';
+                    chiudiMovimentoCassa();
+                    renderCassa(); renderMovimentiCassa();
+                    showToast((tipo === 'prelievo' ? 'Prelievo' : 'Versamento') + ' salvato', 'success');
+                } else {
+                    showToast('Movimento NON salvato: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error');
+                    await caricaMovimentiCassa();
+                }
+            } finally { if (btn) btn.disabled = false; }
+        };
+        window.eliminaMovimentoCassa = async function(id) {
+            if (!confirm('Eliminare questo movimento di cassa?')) return;
+            const idS = String(id);
+            await sb('orto_cassa_movimenti?id=eq.' + encodeURIComponent(idS), { method: 'DELETE' });
+            const verifica = await sb('orto_cassa_movimenti?id=eq.' + encodeURIComponent(idS) + '&select=id');
+            if (!Array.isArray(verifica) || verifica.length) { showToast('Eliminazione non riuscita, riprova', 'error'); return; }
+            movimentiCassa = movimentiCassa.filter(function(x) { return String(x.id) !== idS; });
+            renderCassa(); renderMovimentiCassa();
+        };
+        function cassaScrolla() { const b = document.getElementById('cassa-box'); if (b && b.offsetParent) b.scrollIntoView({ block: 'start' }); }
+        window.apriCassaDaLink = function() {
+            mostraAdminView();
+            mostraSezioneAdmin('vendite');
+            setTimeout(cassaScrolla, 400);
+        };
+        window.vaiAVendita = function() {
+            const el = document.getElementById('v-prodotto');
+            if (el) { el.scrollIntoView({ block: 'center' }); try { el.focus(); } catch(e) {} }
+        };
+        window.vaiASpesa = function() {
+            mostraSezioneAdmin('spese');
+            setTimeout(function() {
+                const el = document.getElementById('sp-descr');
+                if (el) { el.scrollIntoView({ block: 'center' }); try { el.focus(); } catch(e) {} }
+            }, 150);
+        };
         // Valore manuale = base; da quel momento: + vendite, - spese prelevate dalla cassa.
         let cassaCaricata = false;
         function dopoBase(r, base) { const t = r.created_at || r.data; return t && new Date(t) > new Date(base.aggiornato_il); }
+        let cassaPaypalCents = null;
         function renderCassa() {
             if (!cassaCaricata) return;
-            const venditeCents = function(base) { return (vendite || []).filter(function(v) { return dopoBase(v, base); }).reduce(function(a, v) { return a + Math.round((Number(v.totale) || (Number(v.quantita) || 0) * (Number(v.prezzo_unitario) || 0)) * 100); }, 0); };
+            // filtro: null = tutte le vendite; altrimenti solo quelle che passano il filtro
+            const venditeCents = function(base, filtro) { return (vendite || []).filter(function(v) { return dopoBase(v, base) && (!filtro || filtro(v)); }).reduce(function(a, v) { return a + Math.round((Number(v.totale) || (Number(v.quantita) || 0) * (Number(v.prezzo_unitario) || 0)) * 100); }, 0); };
+            const movCents = function(base, conto) { return (movimentiCassa || []).filter(function(m) { return (m.conto || 'contanti') === conto && dopoBase(m, base); }).reduce(function(a, m) { return a + (m.tipo === 'prelievo' ? -1 : 1) * (Number(m.importo_cents) || 0); }, 0); };
             const c = cassaDati.cassa, ri = cassaDati.ricavi_totali;
             if (c && c.importo_cents != null) {
                 const speseCassa = (spese || []).filter(function(x) { return x.da_cassa && dopoBase(x, c); }).reduce(function(a, x) { return a + (Number(x.importo_cents) || 0); }, 0);
-                cassaAttualeCents = c.importo_cents + venditeCents(c) - speseCassa;
+                cassaAttualeCents = c.importo_cents + venditeCents(c, function(v) { return !venditaPaypal(v); }) + movCents(c, 'contanti') - speseCassa;
                 setText('adm-cassa', euroDaCents(cassaAttualeCents));
-            } else { cassaAttualeCents = null; setText('adm-cassa', '???'); }
+                setText('cassa-contanti', euroDaCents(cassaAttualeCents));
+            } else { cassaAttualeCents = null; setText('adm-cassa', '???'); setText('cassa-contanti', '???'); }
+            // PayPal: senza valore di partenza si parte da 0 (prima di dicembre 2026 non si usava)
+            const pp = cassaDati.paypal && cassaDati.paypal.importo_cents != null ? cassaDati.paypal : { importo_cents: 0, aggiornato_il: '1970-01-01T00:00:00Z' };
+            cassaPaypalCents = pp.importo_cents + venditeCents(pp, venditaPaypal) + movCents(pp, 'paypal');
+            setText('cassa-paypal', euroDaCents(cassaPaypalCents));
             try { renderSpesePreviste(); } catch (e) {}
             if (ri && ri.importo_cents != null) { setText('adm-ricavi', euroDaCents(ri.importo_cents + venditeCents(ri))); setText('adm-ricavi-nota', ''); }
             else { const nv = ri ? venditeCents(ri) : 0; setText('adm-ricavi', '???'); setText('adm-ricavi-nota', ((ri && ri.nota) || '') + (nv ? ' · +' + euroDaCents(nv) + ' da vendite' : '')); }
         }
         window.modificaCassa = async function(chiave) {
-            const nome = chiave === 'cassa' ? 'Cassa' : 'Totale incassati';
-            const att = (document.getElementById(chiave === 'cassa' ? 'adm-cassa' : 'adm-ricavi').textContent || '').replace(/[^0-9,]/g, '');
-            const v = window.prompt(nome + ' in € (es. 720 o 85,50):', att);
+            const nome = chiave === 'cassa' ? 'Contanti in cassa' : chiave === 'paypal' ? 'Saldo PayPal' : 'Totale incassati';
+            const att = ((document.getElementById(chiave === 'cassa' ? 'adm-cassa' : chiave === 'paypal' ? 'cassa-paypal' : 'adm-ricavi') || {}).textContent || '').replace(/[^0-9,]/g, '');
+            const v = window.prompt(nome + ' in € (es. 720 o 85,50)' + (chiave === 'ricavi_totali' ? '' : ' — scrivi la cifra contata davvero') + ':', att);
             if (v === null) return;
             const n = Math.round(parseFloat(String(v).replace(',', '.').trim()) * 100);
             if (!isFinite(n) || n < 0) { showToast('Importo non valido', 'error'); return; }
@@ -5651,9 +5933,77 @@
             }
             return lavDefault();
         }
-        async function caricaListaLavori() {
+        // Mese "YYYY-MM" -> "Dicembre 2026"
+        function lavNomeMese(m) {
+            const x = /^(\d{4})-(\d{2})$/.exec(m || '');
+            if (!x) return String(m || '');
+            const t = new Date(Number(x[1]), Number(x[2]) - 1, 1, 12).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+            return t.charAt(0).toUpperCase() + t.slice(1);
+        }
+        function lavMeseCorrente(delta) {
+            const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + (delta || 0));
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        }
+        // Riunioni (orto_config chiave "riunioni"): i lavori si fissano "entro la riunione del ..."
+        const LAV_RIUNIONI_DEFAULT = [{ data: '2026-12-27', nome: 'riunione intermedia' }, { data: '2027-01-23', nome: 'riunione mensile' }];
+        let lavRiunioni = LAV_RIUNIONI_DEFAULT.slice();
+        function lavDataLunga(iso) {
+            const d = parseDataLocale(String(iso || '').slice(0, 10));
+            return isNaN(d) ? String(iso || '') : d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        function lavNomeRiunione(iso) { const r = lavRiunioni.find(function(x) { return x.data === iso; }); return r ? r.nome : ''; }
+        function lavRiunioniFuture() { const oggi = oggiLocaleISO(); return lavRiunioni.filter(function(r) { return r.data >= oggi; }).sort(function(a, b) { return a.data.localeCompare(b.data); }); }
+        function lavRenderRiunioni() {
+            const fut = lavRiunioniFuture();
+            setText('lav-riunioni', fut.length ? '📅 Prossime riunioni: ' + fut.map(function(r) { return lavDataLunga(r.data) + ' (' + r.nome + ')'; }).join(' · ') : '📅 Nessuna riunione fissata');
+        }
+        function lavOpzioniQuando(forza) {
             const sel = document.getElementById('lav-gruppo');
-            if (sel && !sel.options.length) sel.innerHTML = LAV_GRUPPI.map(function(g) { return '<option value="' + escapeAttr(g) + '">' + escapeHtml(g) + '</option>'; }).join('');
+            if (!sel || (sel.options.length && !forza)) return;
+            const prima = sel.value;
+            const fut = lavRiunioniFuture();
+            let html = fut.map(function(r) { return '<option value="e:' + escapeAttr(r.data) + '">🎯 Entro il ' + escapeHtml(lavDataLunga(r.data)) + ' (' + escapeHtml(r.nome) + ')</option>'; }).join('');
+            for (let i = 0; i < 12; i++) { const m = lavMeseCorrente(i); html += '<option value="m:' + m + '">' + escapeHtml(lavNomeMese(m)) + '</option>'; }
+            html += LAV_GRUPPI.map(function(g) { return '<option value="g:' + escapeAttr(g) + '">' + escapeHtml(g) + '</option>'; }).join('');
+            sel.innerHTML = html;
+            const mensile = fut.find(function(r) { return /mensile/i.test(r.nome); });
+            if (prima && Array.prototype.some.call(sel.options, function(o) { return o.value === prima; })) sel.value = prima;
+            else if (mensile) sel.value = 'e:' + mensile.data;
+        }
+        async function caricaRiunioni() {
+            const r = await sb('orto_config?chiave=eq.riunioni&select=valore');
+            if (Array.isArray(r) && r[0] && r[0].valore) {
+                try { const j = JSON.parse(r[0].valore); if (Array.isArray(j)) lavRiunioni = j.filter(function(x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.data || ''); }); } catch (e) {}
+            }
+            lavRenderRiunioni();
+            lavOpzioniQuando(true);
+        }
+        window.lavAggiungiRiunione = async function() {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const d = window.prompt('Data della riunione (AAAA-MM-GG, es. 2027-02-20):', '');
+            if (d === null) return;
+            const data = String(d).trim();
+            if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(data)) { showToast('Data non valida: scrivi anno-mese-giorno, es. 2027-02-20', 'error'); return; }
+            const n = window.prompt('Che riunione è?', 'riunione mensile');
+            if (n === null) return;
+            const nome = String(n).trim().slice(0, 60) || 'riunione';
+            const r = await sb('orto_config?chiave=eq.riunioni&select=valore');
+            if (!Array.isArray(r)) { showToast('Cloud non raggiungibile: riunione NON salvata', 'error'); return; }
+            let lista = LAV_RIUNIONI_DEFAULT.slice();
+            if (r[0] && r[0].valore) { try { const j = JSON.parse(r[0].valore); if (Array.isArray(j)) lista = j; } catch (e) {} }
+            lista = lista.filter(function(x) { return x && x.data !== data; }).concat([{ data: data, nome: nome }]).sort(function(a, b) { return String(a.data).localeCompare(String(b.data)); });
+            const ok = await sb('orto_config?on_conflict=chiave', {
+                method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+                body: JSON.stringify({ chiave: 'riunioni', valore: JSON.stringify(lista), updated_at: new Date().toISOString() })
+            });
+            if (!ok) { showToast('Riunione NON salvata: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); return; }
+            lavRiunioni = lista; lavRenderRiunioni(); lavOpzioniQuando(true); lavRender();
+            showToast('Riunione aggiunta', 'success');
+        };
+        async function caricaListaLavori() {
+            lavRenderRiunioni();
+            lavOpzioniQuando();
+            caricaRiunioni();
             const r = await sb('orto_config?chiave=eq.lista_lavori&select=valore');
             if (!Array.isArray(r)) { lavStato = 'errore'; lavRender(); return; }
             lavLista = lavDaRighe(r); lavStato = 'ok';
@@ -5676,24 +6026,46 @@
             lavRender();
             return true;
         }
+        function lavOre(x) { const n = Number(x && x.ore); return isFinite(n) && n > 0 ? n : 0; }
+        function lavPersone(x) { const n = Math.round(Number(x && x.persone)); return isFinite(n) && n > 0 ? n : 0; }
+        function lavFmtOre(n) { return (Math.round(n * 10) / 10).toLocaleString('it-IT') + ' h'; }
         function lavRender() {
             const box = document.getElementById('lav-lista');
             if (!box) return;
             setText('lav-stato', lavStato === 'errore' ? '☁️ Cloud non raggiungibile: lista non aggiornata, riprova tra poco.' : '');
             if (!lavLista) { box.innerHTML = '<p class="text-base text-slate-400">' + (lavStato === 'errore' ? 'Lista non disponibile.' : 'Caricamento…') + '</p>'; return; }
             const mostraFatti = (document.getElementById('lav-mostra-fatti') || {}).checked !== false;
+            // Prima i mesi (in ordine), poi i vecchi gruppi senza mese
+            // Ogni lavoro sta in un solo blocco: prima la scadenza (entro la riunione), poi il mese, poi il vecchio gruppo
+            const conEntro = function(x) { return /^\d{4}-\d{2}-\d{2}$/.test(x.entro || ''); };
+            const conMese = function(x) { return !conEntro(x) && /^\d{4}-\d{2}$/.test(x.mese || ''); };
+            const entro = lavLista.filter(conEntro).map(function(x) { return x.entro; }).filter(function(d, i, arr) { return arr.indexOf(d) === i; }).sort();
+            const mesi = lavLista.filter(conMese).map(function(x) { return x.mese; }).filter(function(m, i, arr) { return arr.indexOf(m) === i; }).sort();
             const gruppi = LAV_GRUPPI.concat(lavLista.map(function(x) { return x.gruppo; })).filter(function(g, i, arr) { return g && arr.indexOf(g) === i; });
-            const html = gruppi.map(function(g) {
-                const voci = lavLista.filter(function(x) { return x.gruppo === g; });
+            const blocchi = entro.map(function(d) { const n = lavNomeRiunione(d); return { titolo: '🎯 Entro il ' + lavDataLunga(d) + (n ? ' (' + n + ')' : ''), voci: lavLista.filter(function(x) { return x.entro === d; }) }; })
+                .concat(mesi.map(function(m) { return { titolo: lavNomeMese(m), voci: lavLista.filter(function(x) { return conMese(x) && x.mese === m; }) }; }))
+                .concat(gruppi.map(function(g) { return { titolo: g, voci: lavLista.filter(function(x) { return !conEntro(x) && !conMese(x) && x.gruppo === g; }) }; }));
+            const senza = lavLista.filter(function(x) { return !conEntro(x) && !conMese(x) && !x.gruppo; });
+            if (senza.length) blocchi.push({ titolo: 'Altro', voci: senza });
+            const html = blocchi.map(function(b) {
+                const voci = b.voci;
                 if (!voci.length) return '';
                 const fatti = voci.filter(function(x) { return x.fatto; }).length;
+                const daFare = voci.filter(function(x) { return !x.fatto; });
+                const orePers = daFare.reduce(function(a, x) { return a + lavOre(x) * (lavPersone(x) || 1); }, 0);
+                const daStimare = daFare.filter(function(x) { return !lavOre(x); }).length;
                 const vis = voci.filter(function(x) { return mostraFatti || !x.fatto; });
-                return '<div><div class="font-bold text-slate-700 dark:text-slate-200 mb-1">' + escapeHtml(g) + ' <span class="text-sm font-normal text-slate-400">(' + fatti + '/' + voci.length + ' fatti)</span></div>'
+                return '<div><div class="font-bold text-slate-700 dark:text-slate-200 mb-1">' + escapeHtml(b.titolo) + ' <span class="text-sm font-normal text-slate-400">(' + fatti + '/' + voci.length + ' fatti'
+                    + (orePers ? ' · da fare ' + lavFmtOre(orePers) + ' di lavoro' : '') + (daStimare ? ' · ' + daStimare + ' senza ore' : '') + ')</span></div>'
                     + vis.map(function(x) {
                         const id = escapeAttr(String(x.id));
+                        const ore = lavOre(x), pers = lavPersone(x);
+                        const info = (ore ? '⏱ ' + lavFmtOre(ore) : '⏱ ore da stimare') + (pers ? ' · 👥 ' + pers + (pers === 1 ? ' persona' : ' persone') : '');
                         return '<div class="flex items-center gap-2 py-1"><label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">'
                             + '<input type="checkbox" class="w-5 h-5 shrink-0 accent-emerald-600" data-lav-id="' + id + '" onchange="lavSpunta(this.dataset.lavId, this.checked)"' + (x.fatto ? ' checked' : '') + '>'
-                            + '<span class="text-base break-words' + (x.fatto ? ' line-through text-slate-400' : '') + '">' + escapeHtml(x.testo) + '</span></label>'
+                            + '<span class="min-w-0"><span class="block text-base break-words' + (x.fatto ? ' line-through text-slate-400' : '') + '">' + escapeHtml(x.testo) + '</span>'
+                            + '<span class="block text-xs text-slate-400">' + escapeHtml(info) + '</span></span></label>'
+                            + '<button data-lav-id="' + id + '" onclick="lavModificaVoce(this.dataset.lavId)" aria-label="Modifica mese, ore e persone" class="px-2 shrink-0">✏️</button>'
                             + '<button data-lav-id="' + id + '" onclick="lavElimina(this.dataset.lavId)" aria-label="Togli dalla lista" class="text-red-500 font-bold px-2 shrink-0">✕</button></div>';
                     }).join('') + '</div>';
             }).join('');
@@ -5719,16 +6091,51 @@
             await lavModifica(function(l) { for (let i = l.length - 1; i >= 0; i--) if (String(l[i].id) === String(id)) l.splice(i, 1); });
         };
         window.lavAggiungi = async function(btn) {
+            lavOpzioniQuando();
             const inp = document.getElementById('lav-testo');
             const sel = document.getElementById('lav-gruppo');
+            const oreEl = document.getElementById('lav-ore'), persEl = document.getElementById('lav-persone');
             const testo = String((inp && inp.value) || '').trim().slice(0, 160);
             if (!testo) { showToast('Scrivi il lavoro da aggiungere.', 'error'); return; }
-            const gruppo = (sel && sel.value) || LAV_GRUPPI[0];
+            const quando = String((sel && sel.value) || '');
+            const voce = { id: 'l' + Date.now().toString(36), testo: testo, fatto: false };
+            if (/^e:\d{4}-\d{2}-\d{2}$/.test(quando)) voce.entro = quando.slice(2);
+            else if (/^m:\d{4}-\d{2}$/.test(quando)) voce.mese = quando.slice(2);
+            else voce.gruppo = quando.indexOf('g:') === 0 ? quando.slice(2) : LAV_GRUPPI[0];
+            const ore = Number(String((oreEl && oreEl.value) || '').replace(',', '.'));
+            const pers = Math.round(Number((persEl && persEl.value) || ''));
+            if (isFinite(ore) && ore > 0) voce.ore = Math.min(ore, 999);
+            if (isFinite(pers) && pers > 0) voce.persone = Math.min(pers, 20);
             if (btn) btn.disabled = true;
             try {
-                const ok = await lavModifica(function(l) { l.push({ id: 'l' + Date.now().toString(36), gruppo: gruppo, testo: testo, fatto: false }); });
-                if (ok) { inp.value = ''; showToast('Lavoro aggiunto', 'success'); }
+                const ok = await lavModifica(function(l) { l.push(voce); });
+                if (ok) { inp.value = ''; if (oreEl) oreEl.value = ''; if (persEl) persEl.value = ''; showToast('Lavoro aggiunto', 'success'); }
             } finally { if (btn) btn.disabled = false; }
+        };
+        window.lavModificaVoce = async function(id) {
+            const x = (lavLista || []).find(function(v) { return String(v.id) === String(id); });
+            if (!x) return;
+            const m = window.prompt('Entro quando «' + x.testo + '»? Data della riunione (es. 2027-01-23) oppure mese (es. 2027-02). Vuoto = senza data.', /^\d{4}-\d{2}-\d{2}$/.test(x.entro || '') ? x.entro : (/^\d{4}-\d{2}$/.test(x.mese || '') ? x.mese : ''));
+            if (m === null) return;
+            const quando = String(m).trim();
+            const eData = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(quando);
+            const mese = !eData && /^\d{4}-(0[1-9]|1[0-2])$/.test(quando) ? quando : '';
+            if (quando && !eData && !mese) { showToast('Scrivi una data (2027-01-23) o un mese (2027-02)', 'error'); return; }
+            const o = window.prompt('Ore di lavoro stimate (vuoto = da stimare):', lavOre(x) ? String(lavOre(x)).replace('.', ',') : '');
+            if (o === null) return;
+            const p = window.prompt('Quante persone servono?', lavPersone(x) ? String(lavPersone(x)) : '1');
+            if (p === null) return;
+            const ore = Number(String(o).replace(',', '.').trim());
+            const pers = Math.round(Number(String(p).trim()));
+            await lavModifica(function(l) {
+                l.forEach(function(v) {
+                    if (String(v.id) !== String(id)) return;
+                    delete v.entro; delete v.mese;
+                    if (eData) v.entro = quando; else if (mese) v.mese = mese; else if (!v.gruppo) v.gruppo = 'Altro';
+                    if (String(o).trim() && isFinite(ore) && ore > 0) v.ore = Math.min(ore, 999); else delete v.ore;
+                    if (isFinite(pers) && pers > 0) v.persone = Math.min(pers, 20); else delete v.persone;
+                });
+            });
         };
 
         // ===== SPESE PREVISTE (solo admin; tabella orto_spese_previste) =====
@@ -5750,13 +6157,16 @@
             renderSpesePreviste();
         }
         window.caricaSpesePreviste = caricaSpesePreviste;
+        const SPV_TIPI = { una_tantum: 'Una tantum', mensile: 'Ogni mese', annuale: 'Ogni anno' };
+        function spvTipo(r) { return SPV_TIPI[r && r.tipo] ? r.tipo : 'una_tantum'; }
+        function spvHaImporto(r) { return r && r.importo_cents != null && Number(r.importo_cents) > 0; }
         function renderSpesePreviste() {
             const tbody = document.getElementById('spv-tbody');
             if (!tbody) return;
             const warn = document.getElementById('spv-warning');
             let msg = '';
             if (spvStato === 'non_admin') msg = '🔒 Accedi come admin per vedere e inserire le spese previste.';
-            else if (spvStato === 'mancante') msg = '☁️ Archivio spese previste non ancora attivo sul cloud: va creata la tabella (security/2026-11-30-spese-previste.sql).';
+            else if (spvStato === 'mancante') msg = '☁️ Archivio spese previste non ancora attivo sul cloud: va creata la tabella (security/2026-12-13-cassa-paypal-spese-future.sql).';
             else if (spvStato === 'errore') msg = '☁️ Cloud non raggiungibile: dati non aggiornati, riprova tra poco.';
             if (warn) { warn.textContent = msg; warn.classList.toggle('hidden', !msg); }
             const aperte = spesePreviste.filter(function(r) { return !r.fatta; });
@@ -5767,43 +6177,194 @@
                 dopo.textContent = cassaAttualeCents == null ? '—' : euroDaCents(cassaAttualeCents - tot);
                 dopo.classList.toggle('text-red-600', cassaAttualeCents != null && cassaAttualeCents - tot < 0);
             }
+            // Riepilogo: costi fissi al mese, voci da stimare, stima contro speso davvero
+            const fisse = aperte.filter(function(r) { return spvTipo(r) !== 'una_tantum'; });
+            const alMese = fisse.reduce(function(a, r) { return a + (Number(r.importo_cents) || 0) / (spvTipo(r) === 'annuale' ? 12 : 1); }, 0);
+            const daStimare = aperte.filter(function(r) { return !spvHaImporto(r); }).length;
+            const confr = spesePreviste.filter(function(r) { return r.fatta && spvHaImporto(r) && r.importo_effettivo_cents != null; });
+            const stimaF = confr.reduce(function(a, r) { return a + Number(r.importo_cents); }, 0);
+            const speso = confr.reduce(function(a, r) { return a + (Number(r.importo_effettivo_cents) || 0); }, 0);
+            const parti = [];
+            parti.push('Costi fissi: ' + (fisse.length ? dcCents(Math.round(alMese)) + ' al mese (' + dcCents(Math.round(alMese * 12)) + ' all\'anno)' : 'nessuno inserito'));
+            if (daStimare) parti.push(daStimare + (daStimare === 1 ? ' voce' : ' voci') + ' da stimare');
+            if (confr.length) parti.push('Spese fatte: stimate ' + dcCents(stimaF) + ', spese davvero ' + dcCents(speso) + (stimaF ? ' (' + (speso >= stimaF ? '+' : '') + Math.round((speso - stimaF) / stimaF * 100) + '%)' : ''));
+            setText('spv-riepilogo', parti.join(' · '));
             const mostra = (document.getElementById('spv-mostra-fatte') || {}).checked;
-            const righe = spesePreviste.filter(function(r) { return mostra || !r.fatta; });
-            if (!righe.length) { tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-3 text-slate-400">Nessuna spesa prevista.</td></tr>'; return; }
+            // Costi fissi: le scadenze aperte, con l'ultima volta che si sono pagati davvero
+            const cfBody = document.getElementById('cf-tbody');
+            if (cfBody) {
+                const cfAperte = fisse.slice().sort(function(a, b) { return String(a.mese || '9999').localeCompare(String(b.mese || '9999')); });
+                setText('cf-totale', fisse.length ? 'Totale costi fissi: ' + dcCents(Math.round(alMese)) + ' al mese · ' + dcCents(Math.round(alMese * 12)) + ' all\'anno' : '');
+                cfBody.innerHTML = cfAperte.length ? cfAperte.map(function(r) {
+                    const id = escapeAttr(String(r.id));
+                    const ultima = spesePreviste.filter(function(x) { return x.fatta && x.descrizione === r.descrizione && spvTipo(x) === spvTipo(r) && x.importo_effettivo_cents != null; })
+                        .sort(function(a, b) { return String(b.fatta_il || '').localeCompare(String(a.fatta_il || '')); })[0];
+                    const stima = spvHaImporto(r) ? dcCents(r.importo_cents) : '<span class="text-amber-600">da stimare</span>';
+                    return '<tr class="border-t dark:border-slate-600">'
+                        + '<td class="px-3 py-2 whitespace-nowrap">' + escapeHtml(spvMese(r.mese)) + '</td>'
+                        + '<td class="px-3 py-2 font-bold">' + escapeHtml(r.descrizione) + ' <span class="text-xs font-bold text-indigo-600 dark:text-indigo-300">🔁 ' + escapeHtml(SPV_TIPI[spvTipo(r)]) + '</span></td>'
+                        + '<td class="px-3 py-2 whitespace-nowrap font-bold"><button data-spv-id="' + id + '" onclick="modificaStimaSPV(this.dataset.spvId)" aria-label="Modifica stima" class="font-bold">' + stima + ' ✏️</button></td>'
+                        + '<td class="px-3 py-2 whitespace-nowrap">' + (ultima ? dcCents(ultima.importo_effettivo_cents) + (ultima.fatta_il ? ' <span class="text-xs text-slate-400">' + escapeHtml(String(ultima.fatta_il).slice(0, 10)) + '</span>' : '') : '—') + '</td>'
+                        + '<td class="px-3 py-2"><button data-spv-id="' + id + '" onclick="segnaFattaSPV(this.dataset.spvId)" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Pagata</button></td>'
+                        + '<td class="px-3 py-2"><button data-spv-id="' + id + '" onclick="eliminaSPV(this.dataset.spvId)" aria-label="Elimina" class="text-red-500 font-bold">✕</button></td>'
+                        + '</tr>';
+                }).join('') : '<tr><td colspan="6" class="px-3 py-3 text-slate-400">Nessun costo fisso: aggiungilo sopra scegliendo «Ricorrente».</td></tr>';
+            }
+            const righe = spesePreviste.filter(function(r) { return spvTipo(r) === 'una_tantum' && (mostra || !r.fatta); });
+            if (!righe.length) { tbody.innerHTML = '<tr><td colspan="6" class="px-3 py-3 text-slate-400">Nessuna spesa prevista.</td></tr>'; return; }
             tbody.innerHTML = righe.map(function(r) {
                 const id = escapeAttr(String(r.id));
+                const tipo = spvTipo(r);
                 const stato = r.fatta
                     ? '<span class="text-emerald-600 font-bold">✓ Fatta' + (r.fatta_il ? ' ' + escapeHtml(String(r.fatta_il).slice(0, 10)) : '') + '</span>'
                     : '<button data-spv-id="' + id + '" onclick="segnaFattaSPV(this.dataset.spvId)" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Segna fatta</button>';
+                const stima = spvHaImporto(r) ? dcCents(r.importo_cents) : '<span class="text-amber-600">da stimare</span>';
                 return '<tr class="border-t dark:border-slate-600' + (r.fatta ? ' opacity-60' : '') + '">'
                     + '<td class="px-3 py-2 whitespace-nowrap">' + escapeHtml(spvMese(r.mese)) + '</td>'
-                    + '<td class="px-3 py-2 font-bold">' + escapeHtml(r.descrizione) + '</td>'
-                    + '<td class="px-3 py-2 whitespace-nowrap font-bold">' + dcCents(r.importo_cents) + '</td>'
+                    + '<td class="px-3 py-2 font-bold">' + escapeHtml(r.descrizione) + (tipo !== 'una_tantum' ? ' <span class="text-xs font-bold text-indigo-600 dark:text-indigo-300">🔁 ' + escapeHtml(SPV_TIPI[tipo]) + '</span>' : '') + '</td>'
+                    + '<td class="px-3 py-2 whitespace-nowrap font-bold">' + (r.fatta ? stima : '<button data-spv-id="' + id + '" onclick="modificaStimaSPV(this.dataset.spvId)" aria-label="Modifica stima" class="font-bold">' + stima + ' ✏️</button>') + '</td>'
+                    + '<td class="px-3 py-2 whitespace-nowrap">' + (r.importo_effettivo_cents != null ? dcCents(r.importo_effettivo_cents) : '—') + '</td>'
                     + '<td class="px-3 py-2">' + stato + '</td>'
                     + '<td class="px-3 py-2"><button data-spv-id="' + id + '" onclick="eliminaSPV(this.dataset.spvId)" aria-label="Elimina" class="text-red-500 font-bold">✕</button></td>'
                     + '</tr>';
             }).join('');
         }
         window.renderSpesePreviste = renderSpesePreviste;
+        function renderDebitiSoci() {
+            const box = document.getElementById('deb-soci-list');
+            if (!box) return;
+            if (!adminAccessToken) { box.innerHTML = '<p class="text-sm text-slate-400">🔒 Accedi come admin.</p>'; return; }
+            const calc = calcolaSaldi(spese || [], rimborsi || [], MEMBRI_SPESE);
+            const debiti = semplificaDebiti(calc.saldi);
+            const saldi = '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' + MEMBRI_SPESE.map(function(m) {
+                const v = Math.round(calc.saldi[m] || 0);
+                return '<div class="bg-slate-100 dark:bg-slate-700 p-2 rounded-xl text-center"><span class="block text-sm font-black">' + escapeHtml(m) + '</span>'
+                    + '<span class="block font-black ' + (v > 0 ? 'text-emerald-600' : v < 0 ? 'text-rose-600' : 'text-slate-400') + '">' + (v > 0 ? '+' : v < 0 ? '−' : '') + escapeHtml(euro(Math.abs(v) / 100)) + '</span></div>';
+            }).join('') + '</div>';
+            box.innerHTML = saldi + (debiti.length ? debiti.map(function(d) {
+                return '<div class="bg-slate-100 dark:bg-slate-700 px-3 py-2 rounded-xl text-base font-bold">' + escapeHtml(d.da) + ' → ' + escapeHtml(d.a) + ': ' + escapeHtml(euro(d.importo_cents / 100)) + '</div>';
+            }).join('') + '<p class="text-xs text-slate-400">Per segnare un rimborso fatto: scheda Spese → «Chi deve a chi».</p>'
+                : '<p class="text-base font-bold text-emerald-600">Tutti in pari.</p>');
+        }
+        window.renderDebitiSoci = renderDebitiSoci;
+
+        // ===== PIANTE E TRATTAMENTI (solo admin) =====
+        // Schede brevi per famiglia; l'elenco "piantato adesso" viene dalla mappa dei letti.
+        const PIANTE_FAMIGLIE = [
+            { chiavi: ['cavol', 'broccol', 'verza', 'bruxelles', 'rapa'], nome: '🥦 Cavoli (cavolfiori, romanesco, cappuccio, verza, cavolo nero, broccolo, cavoletti, cavolo rapa)',
+              testo: 'Ortaggi invernali, reggono il freddo. Ciclo lungo (circa 3–5 mesi). Vogliono terreno ricco e acqua regolare. Nemici: cavolaia (bruchi sulle foglie), afidi, altica, lumache. Non rimetterli nello stesso letto per 3–4 anni.' },
+            { chiavi: ['aglio', 'cipoll', 'scalogn', 'porr'], nome: '🧅 Aglio, cipolle, scalogno, porri',
+              testo: 'Poca acqua, temono i ristagni (marciumi). Aglio e scalogno restano in terra fino a inizio estate; cipolle e porri si raccolgono scalati. Tenere pulito dalle erbacce. Nemici: mosca della cipolla, ruggine del porro.' },
+            { chiavi: ['lattug', 'insalat', 'radicchi', 'cicori'], nome: '🥬 Insalate e radicchi',
+              testo: 'Lattughe a ciclo corto (circa 2 mesi), si raccolgono a cespo o a foglia. Radicchi e cicorie resistono al gelo e col freddo diventano più dolci. Acqua poca ma costante. Nemici: lumache, afidi.' },
+            { chiavi: ['bietol'], nome: '🌿 Bietole', testo: 'Resistenti e generose: si tagliano le foglie esterne e ricrescono per mesi. Acqua regolare.' },
+            { chiavi: ['finocc'], nome: '🌱 Finocchi', testo: 'Ciclo di circa 3 mesi. Vogliono acqua costante, altrimenti vanno a seme. Rincalzare la base per un grumolo più bianco e tenero.' },
+            { chiavi: ['pisell'], nome: '🫛 Piselli', testo: 'Seminati in autunno, fioriscono e producono in primavera. Servono tutori o reti. Arricchiscono il terreno di azoto: ottimi prima dei cavoli.' },
+            { chiavi: ['fragol'], nome: '🍓 Fragole', testo: 'Perenni: producono da primavera. Pacciamare con paglia per tenere pulito e frutti asciutti. Togliere gli stoloni che non servono. Nemici: lumache, muffa grigia.' },
+            { chiavi: ['aromatic', 'spezi', 'salvia', 'lavanda', 'basilic', 'rosmarin', 'timo', 'menta', 'prezzemol'], nome: '🌿 Aromatiche',
+              testo: 'Salvia, lavanda, rosmarino, timo: perenni, vogliono sole e poca acqua. Basilico: annuale, teme il freddo (sotto i 10 °C soffre), va protetto o tenuto in serra d\'inverno.' }
+        ];
+        function famigliaPianta(nome) {
+            const n = String(nome || '').toLowerCase();
+            for (let i = 0; i < PIANTE_FAMIGLIE.length; i++) if (PIANTE_FAMIGLIE[i].chiavi.some(function(k) { return n.indexOf(k) >= 0; })) return i;
+            return -1;
+        }
+        function renderPiante() {
+            const box = document.getElementById('piante-attuali');
+            if (!box) return;
+            const perProd = {};
+            Object.keys(ortoData || {}).forEach(function(id) {
+                const z = ortoData[id];
+                if (!z || !z.prodotto || z.stato === 'vuoto') return;
+                const k = z.prodotto;
+                if (!perProd[k]) perProd[k] = [];
+                perProd[k].push(String(id).replace(/[a-d]$/, ''));
+            });
+            const gruppi = PIANTE_FAMIGLIE.map(function(f) { return { f: f, prod: [] }; });
+            const altro = [];
+            Object.keys(perProd).sort(function(a, b) { return a.localeCompare(b, 'it'); }).forEach(function(p) {
+                const i = famigliaPianta(p);
+                const letti = perProd[p].filter(function(x, j, arr) { return arr.indexOf(x) === j; });
+                const voce = { nome: p, letti: letti, n: perProd[p].length };
+                if (i >= 0) gruppi[i].prod.push(voce); else altro.push(voce);
+            });
+            const riga = function(v) { return '<li><b>' + escapeHtml(v.nome) + '</b> <span class="text-slate-400">· letti ' + escapeHtml(v.letti.join(', ')) + '</span></li>'; };
+            let html = gruppi.filter(function(g) { return g.prod.length; }).map(function(g) {
+                return '<div class="bg-slate-50 dark:bg-slate-700/50 rounded-2xl p-3 space-y-1"><div class="font-black text-slate-700 dark:text-slate-200">' + escapeHtml(g.f.nome) + '</div>'
+                    + '<p class="text-sm text-slate-600 dark:text-slate-300">' + escapeHtml(g.f.testo) + '</p>'
+                    + '<ul class="text-sm list-disc pl-5">' + g.prod.map(riga).join('') + '</ul></div>';
+            }).join('');
+            if (altro.length) html += '<div class="bg-slate-50 dark:bg-slate-700/50 rounded-2xl p-3"><div class="font-black">Altre</div><ul class="text-sm list-disc pl-5">' + altro.map(riga).join('') + '</ul></div>';
+            box.innerHTML = html || '<p class="text-slate-400">Nessuna striscia piantata sulla mappa.</p>';
+        }
+        window.renderPiante = renderPiante;
+        let trattTesto = null;
+        async function caricaTrattamenti() {
+            const r = await sb('orto_config?chiave=eq.trattamenti&select=valore');
+            if (Array.isArray(r)) trattTesto = (r[0] && r[0].valore) || '';
+            const el = document.getElementById('tratt-testo');
+            if (el) el.textContent = trattTesto == null ? '☁️ Cloud non raggiungibile, riprova tra poco.' : (trattTesto || 'Ancora nessuna descrizione: tocca «Modifica» per scriverla.');
+        }
+        window.caricaTrattamenti = caricaTrattamenti;
+        window.modificaTrattamenti = function() {
+            const inp = document.getElementById('tratt-input');
+            if (!inp) return;
+            inp.value = trattTesto || '';
+            inp.classList.remove('hidden');
+            document.getElementById('tratt-salva-btn').classList.remove('hidden');
+            document.getElementById('tratt-modifica-btn').classList.add('hidden');
+            try { inp.focus(); } catch(e) {}
+        };
+        window.salvaTrattamenti = async function(btn) {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const inp = document.getElementById('tratt-input');
+            const testo = String((inp && inp.value) || '').slice(0, 8000);
+            if (btn) btn.disabled = true;
+            try {
+                const ok = await sb('orto_config?on_conflict=chiave', {
+                    method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
+                    body: JSON.stringify({ chiave: 'trattamenti', valore: testo, updated_at: new Date().toISOString() })
+                });
+                if (!ok) { showToast('Trattamenti NON salvati: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); return; }
+                trattTesto = testo;
+                inp.classList.add('hidden');
+                document.getElementById('tratt-salva-btn').classList.add('hidden');
+                document.getElementById('tratt-modifica-btn').classList.remove('hidden');
+                const el = document.getElementById('tratt-testo'); if (el) el.textContent = testo || 'Ancora nessuna descrizione: tocca «Modifica» per scriverla.';
+                showToast('Trattamenti salvati', 'success');
+            } finally { if (btn) btn.disabled = false; }
+        };
+        function spvLeggiEuro(v) {
+            const t = String(v == null ? '' : v).replace(',', '.').trim();
+            if (!t) return null;
+            const n = Math.round(parseFloat(t) * 100);
+            return isFinite(n) && n > 0 ? n : NaN;
+        }
         window.aggiungiSpesaPrevista = async function(btn) {
             if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
             const dEl = document.getElementById('spv-descrizione');
             const iEl = document.getElementById('spv-importo');
             const mEl = document.getElementById('spv-mese');
+            const tEl = document.getElementById('spv-tipo');
             const descrizione = String(dEl.value || '').trim();
-            const cents = Math.round(parseFloat(String(iEl.value || '').replace(',', '.')) * 100);
+            const cents = spvLeggiEuro(iEl.value);
             const mese = /^\d{4}-\d{2}$/.test(mEl.value || '') ? mEl.value + '-01' : null;
-            if (!descrizione || !(cents > 0)) { showToast('Compila per cosa e l\'importo stimato.', 'error'); return; }
+            const tipo = tEl && SPV_TIPI[tEl.value] ? tEl.value : 'una_tantum';
+            if (!descrizione) { showToast('Scrivi per cosa è la spesa.', 'error'); return; }
+            if (Number.isNaN(cents)) { showToast('Importo non valido (lascialo vuoto se è da stimare).', 'error'); return; }
+            const corpo = { descrizione: descrizione.slice(0, 200), importo_cents: cents, mese: mese };
+            if (tipo !== 'una_tantum') corpo.tipo = tipo;
             if (btn) btn.disabled = true;
             try {
                 const res = await sb('orto_spese_previste', {
                     method: 'POST',
                     headers: { 'Prefer': 'return=representation' },
-                    body: JSON.stringify({ descrizione: descrizione.slice(0, 200), importo_cents: cents, mese: mese })
+                    body: JSON.stringify(corpo)
                 });
                 if (res && res[0]) {
                     spesePreviste.push(res[0]); spvStato = 'ok';
                     dEl.value = ''; iEl.value = '';
+                    if (tEl) tEl.value = 'una_tantum';
                     renderSpesePreviste();
                     showToast('Spesa prevista salvata!', 'success');
                 } else {
@@ -5812,19 +6373,50 @@
                 }
             } finally { if (btn) btn.disabled = false; }
         };
+        window.modificaStimaSPV = async function(id) {
+            const r = spesePreviste.find(function(x) { return String(x.id) === String(id); });
+            if (!r) return;
+            const v = window.prompt('Stima per «' + r.descrizione + '» in € (vuoto = da stimare):', spvHaImporto(r) ? ((Number(r.importo_cents) || 0) / 100).toFixed(2).replace('.', ',') : '');
+            if (v === null) return;
+            const cents = spvLeggiEuro(v);
+            if (Number.isNaN(cents)) { showToast('Importo non valido', 'error'); return; }
+            const res = await sb('orto_spese_previste?id=eq.' + encodeURIComponent(String(id)), {
+                method: 'PATCH', headers: { 'Prefer': 'return=representation' }, body: JSON.stringify({ importo_cents: cents })
+            });
+            if (res && res[0]) { Object.assign(r, res[0]); renderSpesePreviste(); showToast('Stima aggiornata', 'success'); }
+            else showToast('Stima NON salvata: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error');
+        };
         window.segnaFattaSPV = async function(id) {
             const r = spesePreviste.find(function(x) { return String(x.id) === String(id); });
-            if (!r || !confirm('Segnare «' + r.descrizione + '» come fatta? Ricordati di registrarla anche tra le spese vere.')) return;
+            if (!r) return;
+            const v = window.prompt('«' + r.descrizione + '» è fatta. Quanto è costata davvero (€)?', spvHaImporto(r) ? ((Number(r.importo_cents) || 0) / 100).toFixed(2).replace('.', ',') : '');
+            if (v === null) return;
+            const eff = spvLeggiEuro(v);
+            if (eff == null || Number.isNaN(eff)) { showToast('Scrivi quanto è costata (serve per migliorare le stime).', 'error'); return; }
             const res = await sb('orto_spese_previste?id=eq.' + encodeURIComponent(String(id)), {
                 method: 'PATCH',
                 headers: { 'Prefer': 'return=representation' },
-                body: JSON.stringify({ fatta: true, fatta_il: oggiLocaleISO() })
+                body: JSON.stringify({ fatta: true, fatta_il: oggiLocaleISO(), importo_effettivo_cents: eff })
             });
             if (res && res[0]) {
-                Object.assign(r, res[0]); renderSpesePreviste();
+                Object.assign(r, res[0]);
+                // Costo fisso: si prepara da sola la prossima scadenza
+                const tipo = spvTipo(r);
+                if (tipo !== 'una_tantum') {
+                    const base = r.mese ? parseDataLocale(String(r.mese).slice(0, 10)) : new Date();
+                    const prossimo = new Date(base.getFullYear(), base.getMonth() + (tipo === 'annuale' ? 12 : 1), 1, 12);
+                    const mese = prossimo.getFullYear() + '-' + String(prossimo.getMonth() + 1).padStart(2, '0') + '-01';
+                    const nuova = await sb('orto_spese_previste', {
+                        method: 'POST', headers: { 'Prefer': 'return=representation' },
+                        body: JSON.stringify({ descrizione: r.descrizione, importo_cents: spvHaImporto(r) ? r.importo_cents : eff, mese: mese, tipo: tipo })
+                    });
+                    if (nuova && nuova[0]) spesePreviste.push(nuova[0]);
+                    else showToast('Prossima scadenza NON creata: aggiungila a mano', 'error');
+                }
+                renderSpesePreviste();
                 const de = document.getElementById('sp-descr'), im = document.getElementById('sp-importo');
                 if (de && !de.value) de.value = r.descrizione;
-                if (im && !im.value) im.value = ((Number(r.importo_cents) || 0) / 100).toFixed(2);
+                if (im && !im.value) im.value = (eff / 100).toFixed(2);
                 showToast('Fatta! Ho precompilato il modulo spese: controlla e salva.', 'success');
             } else showToast('Cloud non disponibile: modifica NON salvata', 'error');
         };
@@ -6513,6 +7105,7 @@
                 if (h === 'prodotti' || h === 'ordini') mostraSezione(h);
                 else if (h === 'mappa') mostraMappa();
                 else if (h === 'lavori') apriListaLavoriDaLink();
+                else if (h === 'cassa') apriCassaDaLink();
                 else mostraHome();
             })();
             applicaTraduzioni();
