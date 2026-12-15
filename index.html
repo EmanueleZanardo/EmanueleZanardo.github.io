@@ -316,8 +316,8 @@
                         <div id="lp-layout" class="space-y-4"></div>
                     </div>
                     <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-3">
-                        <h4 class="font-black text-emerald-700 dark:text-emerald-400">🥕 Prezzi delle verdure (€/kg)</h4>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Lascia vuoto = prezzo non mostrato sul sito. Appena scrivi un prezzo e salvi, compare sulla scheda della verdura.</p>
+                        <h4 class="font-black text-emerald-700 dark:text-emerald-400">🥕 Prezzi delle verdure</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Verdura pronta: sempre al kg (il mix si vende a cassetta, vedi Prezzi dispensa). Prevendita: al kg per le piante con tanti frutti (pomodori, cetrioli…), al pezzo per quelle con un frutto solo (cipolla, patata, finocchio…). Campo vuoto = prezzo non mostrato.</p>
                         <div id="lp-prezzi-verdure" class="space-y-2"></div>
                         <button onclick="salvaPrezziVerdure()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-2xl">Salva prezzi verdure</button>
                     </div>
@@ -3577,7 +3577,7 @@
                                     <div class="flex items-center gap-2 mt-1 flex-wrap">
                                         <span class="text-base text-emerald-600 font-bold">${t('field_hint', pianteLibereProdotto(prod.ids))}</span>
                                         ${badgeColtivazione(prod.prodotto)}
-                                        ${prezzoKgHtml(prod.prodotto)}
+                                        ${prezzoHtml(prod.prodotto, 'ora')}
                                     </div>
                                 </div>
                             </div>
@@ -3633,7 +3633,7 @@
                                         <span class="text-sm font-black text-amber-700 dark:text-amber-300">🌱 ${t('preorder_badge_txt')}</span>
                                         <span class="text-sm font-bold text-amber-700 dark:text-amber-300">${t('field_hint', pianteLibereProdotto(prod.idsProg))}</span>
                                         ${badgeColtivazione(prod.prodotto)}
-                                        ${prezzoKgHtml(prod.prodotto)}
+                                        ${prezzoHtml(prod.prodotto, 'pre')}
                                     </div>
                                 </div>
                             </div>
@@ -3663,7 +3663,7 @@
                                     <div class="flex items-center gap-2 mt-1 flex-wrap">
                                         ${statoBadge}
                                         ${badgeColtivazione(prod.prodotto)}
-                                        ${prezzoKgHtml(prod.prodotto)}
+                                        ${prezzoHtml(prod.prodotto, 'pre')}
                                     </div>
                                 </div>
                             </div>
@@ -3726,9 +3726,23 @@
 
         // Prezzi dei prodotti dispensa: devono restare coerenti con le card nella tab Dispensa.
         // Prezzi al kg delle verdure (orto_config 'prezzi_verdure'): finche' vuoto non si mostra nulla.
+        // Regola (Emanuele, 15/12/2026): verdura disponibile subito = sempre al kg (il mix = cassetta,
+        // vedi dispensa). Prevendita: al kg per piante che fanno tanti frutti (pomodori, cetrioli...),
+        // al pezzo per piante "monofrutto" (cipolla, patata, finocchio, cavolo...).
+        // prezzi_verdure: { nome: { kg: 7, pezzo: 1.5, mono: true|false|undefined=auto } } (vecchio formato: numero = €/kg)
         let prezziVerdure = {};
-        function prezzoKgVerdura(nome) { const v = prezziVerdure[String(nome || '').trim()]; return (typeof v === 'number' && v > 0) ? v : null; }
-        function prezzoKgHtml(nome) { const v = prezzoKgVerdura(nome); return v ? '<span class="text-base font-black text-emerald-700 dark:text-emerald-400">' + escapeHtml(euro(v)) + '/kg</span>' : ''; }
+        const PIU_FRUTTI = ['pomodor', 'cetriol', 'zucchin', 'peperon', 'peperonc', 'melanzan', 'fagiol', 'fragol', 'pisell', 'fave', 'bietol', 'aromatic', 'spezi', 'basilic', 'prezzemol', 'rucola', 'spinac', 'cavolett', 'taglio', 'zucca', 'mirtill', 'lampon', 'more'];
+        function monofruttoAuto(nome) { const n = String(nome || '').toLowerCase(); return !PIU_FRUTTI.some(function(k) { return n.indexOf(k) >= 0; }); }
+        function datiPrezzo(nome) { const v = prezziVerdure[String(nome || '').trim()]; return typeof v === 'number' ? { kg: v } : (v && typeof v === 'object' ? v : {}); }
+        function eMonofrutto(nome) { const d = datiPrezzo(nome); return typeof d.mono === 'boolean' ? d.mono : monofruttoAuto(nome); }
+        function prezzoKgVerdura(nome) { const v = datiPrezzo(nome).kg; return (typeof v === 'number' && v > 0) ? v : null; }
+        function prezzoPezzoVerdura(nome) { const v = datiPrezzo(nome).pezzo; return (typeof v === 'number' && v > 0) ? v : null; }
+        // modo 'ora' = disponibile subito (al kg); 'pre' = prevendita (al pezzo se monofrutto, altrimenti al kg)
+        function prezzoTesto(nome, modo) {
+            if (modo === 'pre' && eMonofrutto(nome)) { const p = prezzoPezzoVerdura(nome); return p ? euro(p) + ' al pezzo' : ''; }
+            const k = prezzoKgVerdura(nome); return k ? euro(k) + '/kg' : '';
+        }
+        function prezzoHtml(nome, modo) { const t2 = prezzoTesto(nome, modo); return t2 ? '<span class="text-base font-black text-emerald-700 dark:text-emerald-400">' + escapeHtml(t2) + '</span>' : ''; }
         const PREZZI_DISPENSA = { 'Box Orto Piccola': 8, 'Box Orto Media': 15, 'Box Orto Grande': 22, 'Pesto Genovese': 6, 'Miele Millefiori': 12, 'Miele di Castagno': 12, 'Miele di Acacia': 14 };
 
         // ID dispensa = "DISPENSA_<timestamp>_<nome>": il nome puo' contenere "_"
@@ -7093,9 +7107,14 @@
             const bv = document.getElementById('lp-prezzi-verdure');
             if (bv) {
                 const nomi = Object.keys(Object.assign({}, prezziVerdure, Object.keys(ortoData).reduce(function(a, k) { const n = (ortoData[k].prodotto || '').trim(); if (n) a[n] = 1; return a; }, {}))).sort(function(a, b) { return a.localeCompare(b, 'it'); });
-                bv.innerHTML = nomi.length ? nomi.map(function(n, i) {
-                    const v = prezzoKgVerdura(n);
-                    return '<label class="flex items-center justify-between gap-2"><span class="min-w-0 truncate">' + getEmoji(n) + ' ' + escapeHtml(n) + '</span><span class="flex items-center gap-1 shrink-0"><input type="text" inputmode="decimal" data-verdura="' + escapeAttr(n) + '" value="' + (v ? String(v).replace('.', ',') : '') + '" placeholder="da decidere" class="lp-pv w-28 text-right border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-2 py-1.5">€/kg</span></label>';
+                const inp = 'w-20 text-right border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-2 py-1.5';
+                const num = function(v) { return v ? String(v).replace('.', ',') : ''; };
+                bv.innerHTML = nomi.length ? nomi.map(function(n) {
+                    const a = escapeAttr(n), mono = eMonofrutto(n);
+                    return '<div class="lp-riga border dark:border-slate-700 rounded-xl p-2 space-y-1" data-verdura="' + a + '"><div class="font-bold">' + getEmoji(n) + ' ' + escapeHtml(n) + '</div>'
+                        + '<div class="flex flex-wrap items-center gap-2 text-sm"><label class="flex items-center gap-1"><input type="text" inputmode="decimal" value="' + num(prezzoKgVerdura(n)) + '" placeholder="—" class="lp-kg ' + inp + '">€/kg</label>'
+                        + '<select class="lp-mono border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-2 py-1.5" aria-label="Tipo di pianta ' + a + '"><option value="1"' + (mono ? ' selected' : '') + '>1 frutto per pianta</option><option value="0"' + (mono ? '' : ' selected') + '>tanti frutti per pianta</option></select>'
+                        + '<label class="flex items-center gap-1"><input type="text" inputmode="decimal" value="' + num(prezzoPezzoVerdura(n)) + '" placeholder="—" class="lp-pezzo ' + inp + '">€ al pezzo</label></div></div>';
                 }).join('') : '<p class="text-slate-400">Nessuna verdura nei letti.</p>';
             }
             const bd = document.getElementById('lp-prezzi-dispensa');
@@ -7107,7 +7126,13 @@
         window.salvaPrezziVerdure = async function() {
             if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
             const nuovo = {}; let errore = '';
-            Array.prototype.forEach.call(document.querySelectorAll('.lp-pv'), function(el) { const v = leggiPrezzo(el.value); if (v === null) return; if (isNaN(v)) errore = el.getAttribute('data-verdura'); else nuovo[el.getAttribute('data-verdura')] = v; });
+            Array.prototype.forEach.call(document.querySelectorAll('.lp-riga'), function(r) {
+                const n = r.getAttribute('data-verdura'), kg = leggiPrezzo(r.querySelector('.lp-kg').value), pz = leggiPrezzo(r.querySelector('.lp-pezzo').value);
+                if ((kg !== null && isNaN(kg)) || (pz !== null && isNaN(pz))) { errore = n; return; }
+                const mono = r.querySelector('.lp-mono').value === '1';
+                const d = {}; if (kg) d.kg = kg; if (pz) d.pezzo = pz; if (mono !== monofruttoAuto(n)) d.mono = mono;
+                if (Object.keys(d).length) nuovo[n] = d;
+            });
             if (errore) { showToast('Prezzo non valido per ' + errore + ' (es. 7 o 6,50)', 'error'); return; }
             const ok = await sb('orto_config?on_conflict=chiave', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ chiave: 'prezzi_verdure', valore: JSON.stringify(nuovo), updated_at: new Date().toISOString() }]) });
             if (!ok) { showToast('Prezzi NON salvati: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); return; }
