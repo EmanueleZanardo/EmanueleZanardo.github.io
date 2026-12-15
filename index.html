@@ -247,6 +247,7 @@
                 <button onclick="apriSezioneAdminDaSidebar('debiti')" data-admsez="debiti" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📕 Debiti</button>
                 <button onclick="apriSezioneAdminDaSidebar('future')" data-admsez="future" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔮 Spese future</button>
                 <button onclick="apriSezioneAdminDaSidebar('mansionario')" data-admsez="mansionario" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🗓️ Mansionario</button>
+                <button onclick="apriSezioneAdminDaSidebar('prodotti')" data-admsez="prodotti" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🧺 Letti e prezzi</button>
                 <button onclick="apriSezioneAdminDaSidebar('piante')" data-admsez="piante" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🌱 Piante e trattamenti</button>
                 <a href="/qr-letti.html" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 block text-center">🔳 QR letti</a>
                 <button onclick="apriSezioneAdminDaSidebar('password')" data-admsez="password" class="adm-sez-btn rounded-xl font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔑 Password</button>
@@ -294,6 +295,7 @@
                     <button onclick="mostraSezioneAdmin('debiti')" data-admsez="debiti" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">📕 Debiti</button>
                     <button onclick="mostraSezioneAdmin('future')" data-admsez="future" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔮 Spese future</button>
                     <button onclick="mostraSezioneAdmin('mansionario')" data-admsez="mansionario" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🗓️ Mansionario</button>
+                    <button onclick="mostraSezioneAdmin('prodotti')" data-admsez="prodotti" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🧺 Letti e prezzi</button>
                     <button onclick="mostraSezioneAdmin('piante')" data-admsez="piante" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🌱 Piante</button>
                     <a href="/qr-letti.html" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔳 QR letti</a>
                     <button onclick="mostraSezioneAdmin('password')" data-admsez="password" class="adm-sez-btn shrink-0 px-4 py-2 rounded-xl font-bold text-base bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">🔑 Password</button>
@@ -306,6 +308,24 @@
                     <input type="password" id="admin-change-password2" placeholder="Ripeti la nuova password" aria-label="Ripeti la nuova password" autocomplete="new-password" class="w-full text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
                     <button id="admin-change-btn" onclick="cambiaPasswordAdmin()" class="w-full bg-emerald-600 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md disabled:opacity-50">Salva nuova password</button>
                 </div>
+                </div>
+                <div id="adm-sec-prodotti" class="sezione-adm space-y-4 hidden">
+                    <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-emerald-700 dark:text-emerald-400">🗺️ Disposizione dei letti</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Aggiungi o togli letti e caselle: la mappa del sito cambia subito. Tocca una casella per cambiare verdura, piante, semina, giorni alla raccolta e stato (disponibile = ordinabile ora, in maturazione = prenotabile). Si può togliere solo una casella vuota.</p>
+                        <div id="lp-layout" class="space-y-4"></div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-emerald-700 dark:text-emerald-400">🥕 Prezzi delle verdure (€/kg)</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Lascia vuoto = prezzo non mostrato sul sito. Appena scrivi un prezzo e salvi, compare sulla scheda della verdura.</p>
+                        <div id="lp-prezzi-verdure" class="space-y-2"></div>
+                        <button onclick="salvaPrezziVerdure()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-2xl">Salva prezzi verdure</button>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-3">
+                        <h4 class="font-black text-emerald-700 dark:text-emerald-400">🍯 Prezzi dispensa</h4>
+                        <div id="lp-prezzi-dispensa" class="space-y-2"></div>
+                        <button onclick="salvaPrezziDispensa()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-2xl">Salva prezzi dispensa</button>
+                    </div>
                 </div>
                 <div id="adm-sec-panoramica" class="sezione-adm space-y-4">
                 <!-- Panoramica: le cose da sapere e da fare subito, ognuna porta alla sua scheda -->
@@ -1104,7 +1124,7 @@
                             <button onclick="apriDettagliDispensa('box')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">8 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Box Orto Piccola">8 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Box Orto Piccola')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1120,7 +1140,7 @@
                             <button onclick="apriDettagliDispensa('box')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">15 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Box Orto Media">15 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Box Orto Media')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1135,7 +1155,7 @@
                             <button onclick="apriDettagliDispensa('box')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">22 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Box Orto Grande">22 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Box Orto Grande')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1150,7 +1170,7 @@
                             <button onclick="apriDettagliDispensa('pesto')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">6 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Pesto Genovese">6 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Pesto Genovese')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1165,7 +1185,7 @@
                             <button onclick="apriDettagliDispensa('miele')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">12 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Miele Millefiori">12 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Miele Millefiori')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1180,7 +1200,7 @@
                             <button onclick="apriDettagliDispensa('miele_castagno')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">12 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Miele di Castagno">12 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Miele di Castagno')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1195,7 +1215,7 @@
                             <button onclick="apriDettagliDispensa('miele_acacia')" class="mt-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm hover:underline" data-i18n="details_btn">Dettagli</button>
                         </div>
                         <div class="mt-6 flex items-center justify-between">
-                            <span class="text-xl font-black dark:text-white">14 €</span>
+                            <span class="text-xl font-black dark:text-white" data-prezzo-disp="Miele di Acacia">14 €</span>
                             <button onclick="aggiungiDispensaAlCarrello('Miele di Acacia')" class="bg-emerald-600 text-white text-base font-bold px-4 py-2.5 rounded-xl shadow" data-i18n="add_btn">Aggiungi</button>
                         </div>
                     </div>
@@ -1403,7 +1423,7 @@
             <div class="space-y-4 text-lg">
                 <div>
                     <label for="modal-product" class="block text-sm text-slate-400 font-bold mb-1" data-i18n="m_product">Prodotto (Porri, Carote, Cipolle, Patate):</label>
-                    <input type="text" id="modal-product" class="w-full border rounded-xl px-4 py-2.5 dark:bg-slate-700 dark:border-slate-600 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="text" id="modal-product" oninput="const d=document.getElementById('modal-days'); if (d) d.value = getGiorniMaturazioneStandard(this.value.trim())" class="w-full border rounded-xl px-4 py-2.5 dark:bg-slate-700 dark:border-slate-600 outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <div>
                     <label for="modal-quantity" class="block text-sm text-slate-400 font-bold mb-1" data-i18n="m_qty">Quantità (es. n° piante o kg):</label>
@@ -1412,6 +1432,10 @@
                 <div>
                     <label for="modal-sowing-date" class="block text-sm text-slate-400 font-bold mb-1" data-i18n="m_sow">Data di Semina:</label>
                     <input type="date" id="modal-sowing-date" class="w-full border rounded-xl px-4 py-2.5 dark:bg-slate-700 dark:border-slate-600 outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label for="modal-days" class="block text-sm text-slate-400 font-bold mb-1">Giorni dalla semina alla raccolta:</label>
+                    <input type="number" id="modal-days" min="1" max="400" inputmode="numeric" class="w-full border rounded-xl px-4 py-2.5 dark:bg-slate-700 dark:border-slate-600 outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <div>
                     <label for="modal-status" class="block text-sm text-slate-400 font-bold mb-1" data-i18n="m_status">Stato:</label>
@@ -3406,6 +3430,7 @@
             if (nome === 'debiti' && typeof caricaDebitiCrediti === 'function') { caricaDebitiCrediti(); renderDebitiSoci(); }
             if (nome === 'piante' && typeof renderPiante === 'function') { renderPiante(); caricaTrattamenti(); }
             if (nome === 'panoramica') { __panOrdiniTs = 0; renderPanoramica(); }
+            if (nome === 'prodotti') renderLettiAdmin();
         };
 
         window.mostraHome = function(daHistory) {
@@ -3552,6 +3577,7 @@
                                     <div class="flex items-center gap-2 mt-1 flex-wrap">
                                         <span class="text-base text-emerald-600 font-bold">${t('field_hint', pianteLibereProdotto(prod.ids))}</span>
                                         ${badgeColtivazione(prod.prodotto)}
+                                        ${prezzoKgHtml(prod.prodotto)}
                                     </div>
                                 </div>
                             </div>
@@ -3607,6 +3633,7 @@
                                         <span class="text-sm font-black text-amber-700 dark:text-amber-300">🌱 ${t('preorder_badge_txt')}</span>
                                         <span class="text-sm font-bold text-amber-700 dark:text-amber-300">${t('field_hint', pianteLibereProdotto(prod.idsProg))}</span>
                                         ${badgeColtivazione(prod.prodotto)}
+                                        ${prezzoKgHtml(prod.prodotto)}
                                     </div>
                                 </div>
                             </div>
@@ -3636,6 +3663,7 @@
                                     <div class="flex items-center gap-2 mt-1 flex-wrap">
                                         ${statoBadge}
                                         ${badgeColtivazione(prod.prodotto)}
+                                        ${prezzoKgHtml(prod.prodotto)}
                                     </div>
                                 </div>
                             </div>
@@ -3697,6 +3725,10 @@
         };
 
         // Prezzi dei prodotti dispensa: devono restare coerenti con le card nella tab Dispensa.
+        // Prezzi al kg delle verdure (orto_config 'prezzi_verdure'): finche' vuoto non si mostra nulla.
+        let prezziVerdure = {};
+        function prezzoKgVerdura(nome) { const v = prezziVerdure[String(nome || '').trim()]; return (typeof v === 'number' && v > 0) ? v : null; }
+        function prezzoKgHtml(nome) { const v = prezzoKgVerdura(nome); return v ? '<span class="text-base font-black text-emerald-700 dark:text-emerald-400">' + escapeHtml(euro(v)) + '/kg</span>' : ''; }
         const PREZZI_DISPENSA = { 'Box Orto Piccola': 8, 'Box Orto Media': 15, 'Box Orto Grande': 22, 'Pesto Genovese': 6, 'Miele Millefiori': 12, 'Miele di Castagno': 12, 'Miele di Acacia': 14 };
 
         // ID dispensa = "DISPENSA_<timestamp>_<nome>": il nome puo' contenere "_"
@@ -3777,8 +3809,33 @@
         const CASELLE_PER_LETTO = ['a', 'b', 'c'];
         // Caselle extra per letto (dal 15/10/2026: L2 e L3 hanno 4 item).
         const CASELLE_EXTRA = { 'L2': ['d'], 'L3': ['d'] };
+        // Disposizione modificabile dall'admin (orto_config 'layout_letti'):
+        // per ogni lato, quante caselle ha ogni letto. Default = 14 letti storici.
+        const LAYOUT_DEFAULT = { L: [3, 4, 4, 3, 3, 3, 3], R: [3, 3, 3, 3, 3, 3, 3] };
+        const LETTERE_CASELLE = 'abcdefgh'.split('');
+        const LAYOUT_MAX_LETTI = 15;
+        let layoutLetti = JSON.parse(JSON.stringify(LAYOUT_DEFAULT));
+        try { const lj = JSON.parse(localStorage.getItem('orto_layout_letti') || 'null'); if (layoutValido(lj)) layoutLetti = lj; } catch (e) {}
+        function layoutValido(j) {
+            return !!j && ['L', 'R'].every(function(k) { return Array.isArray(j[k]) && j[k].length >= 1 && j[k].length <= LAYOUT_MAX_LETTI && j[k].every(function(n) { return Number.isInteger(n) && n >= 1 && n <= LETTERE_CASELLE.length; }); });
+        }
+        function lettiLato(lato) { return (layoutLetti[lato] || []).length; }
         function lettereLetto(bedId) {
-            return CASELLE_PER_LETTO.concat(CASELLE_EXTRA[bedId] || []);
+            const n = (layoutLetti[bedId[0]] || [])[parseInt(bedId.slice(1), 10) - 1] || CASELLE_PER_LETTO.length;
+            return LETTERE_CASELLE.slice(0, n);
+        }
+        function idCaselleLayout() {
+            const out = [];
+            ['L', 'R'].forEach(function(lato) { for (let b = 1; b <= lettiLato(lato); b++) lettereLetto(lato + b).forEach(function(x) { out.push(lato + b + x); }); });
+            return out;
+        }
+        // Crea (vuote) le caselle previste dalla disposizione e non ancora presenti; ritorna gli id creati.
+        function assicuraCaselleLayout() {
+            const nuove = [];
+            idCaselleLayout().forEach(function(id) {
+                if (!ortoData[id]) { ortoData[id] = { id: id, prodotto: '', quantita: '', piantePrenotate: 0, stato: 'vuoto', dataInserimento: oggiLocaleISO(), giorniMaturazione: 80 }; nuove.push(id); }
+            });
+            return nuove;
         }
 
         // Migrazione una tantum dal vecchio schema (strisce L1-L60/R1-R60):
@@ -3812,7 +3869,7 @@
             if(!l || !r) return;
             const renderLato = (pref) => {
                 let html = '';
-                for (let b = 1; b <= LETTI_PER_LATO; b++) {
+                for (let b = 1; b <= lettiLato(pref); b++) {
                     const bedId = `${pref}${b}`;
                     const lettere = lettereLetto(bedId);
                     const slots = lettere.map(s => ortoData[bedId + s]);
@@ -4432,6 +4489,7 @@
             document.getElementById('modal-quantity').value = item.quantita || '15 piante';
             document.getElementById('modal-sowing-date').value = item.dataInserimento || oggiLocaleISO();
             document.getElementById('modal-status').value = item.stato;
+            setVal('modal-days', item.giorniMaturazione || getGiorniMaturazioneStandard(item.prodotto || ''));
             document.getElementById('admin-modal').classList.remove('hidden');
         };
 
@@ -4451,7 +4509,8 @@
             ortoData[currentEditingStrip].prodotto = nuovoProdotto;
             ortoData[currentEditingStrip].quantita = document.getElementById('modal-quantity').value;
             ortoData[currentEditingStrip].dataInserimento = document.getElementById('modal-sowing-date').value;
-            ortoData[currentEditingStrip].giorniMaturazione = getGiorniMaturazioneStandard(nuovoProdotto);
+            const gg = parseInt((document.getElementById('modal-days') || {}).value, 10);
+            ortoData[currentEditingStrip].giorniMaturazione = (gg >= 1 && gg <= 400) ? gg : getGiorniMaturazioneStandard(nuovoProdotto);
             ortoData[currentEditingStrip].stato = document.getElementById('modal-status').value;
             // L'admin riparte da zero: le piante prenotate sulla postazione si azzerano.
             ortoData[currentEditingStrip].piantePrenotate = 0;
@@ -4462,6 +4521,7 @@
             renderMappa();
             aggiornaDashboardAdmin();
             renderHomeProducts();
+            renderLettiAdmin();
             showToast(t('toast_plot_saved'), 'success');
         };
 
@@ -4884,6 +4944,7 @@
             });
         }
         function setText(id, s) { const el = document.getElementById(id); if (el) el.textContent = s; }
+        function setVal(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
         // Aggiorna il contenuto visibile del box in tutte le card (Piccola/Media/Grande)
         function aggiornaBoxDesc() {
             Array.prototype.forEach.call(document.querySelectorAll('.box-orto-desc'), function(el) {
@@ -4936,6 +4997,8 @@
             } else if (cloudDisponibile) {
                 cloudSetConfig('box_contenuto', boxOrtoContent);
             }
+            const cfgP = await sb('orto_config?chiave=in.(layout_letti,prezzi_verdure,prezzi_dispensa)&select=chiave,valore');
+            applicaConfigProdotti(cfgP);
             await caricaVendite();
             await caricaSpese();
             renderMappa();
@@ -6950,6 +7013,118 @@
                     '</div>';
             }).join('');
         }
+
+        // ===== LETTI E PREZZI (admin) =====
+        function applicaConfigProdotti(righe) {
+            if (!Array.isArray(righe)) return;
+            righe.forEach(function(r) {
+                let j = null; try { j = JSON.parse(r.valore); } catch (e) { return; }
+                if (r.chiave === 'layout_letti' && layoutValido(j)) { layoutLetti = j; try { localStorage.setItem('orto_layout_letti', JSON.stringify(j)); } catch (e) {} }
+                if (r.chiave === 'prezzi_verdure' && j && typeof j === 'object' && !Array.isArray(j)) prezziVerdure = j;
+                if (r.chiave === 'prezzi_dispensa' && j && typeof j === 'object') Object.keys(PREZZI_DISPENSA).forEach(function(k) { if (typeof j[k] === 'number' && j[k] > 0) PREZZI_DISPENSA[k] = j[k]; });
+            });
+            assicuraCaselleLayout();
+            mostraPrezziDispensa();
+        }
+        function mostraPrezziDispensa() {
+            Array.prototype.forEach.call(document.querySelectorAll('[data-prezzo-disp]'), function(el) {
+                const v = PREZZI_DISPENSA[el.getAttribute('data-prezzo-disp')];
+                if (typeof v === 'number') el.textContent = (Math.round(v * 100) % 100 ? v.toFixed(2).replace('.', ',') : String(v)) + ' €';
+            });
+        }
+        async function salvaLayoutLetti(nuovo, msg) {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const prima = layoutLetti;
+            layoutLetti = nuovo;
+            const create = assicuraCaselleLayout();
+            const ok = await sb('orto_config?on_conflict=chiave', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ chiave: 'layout_letti', valore: JSON.stringify(nuovo), updated_at: new Date().toISOString() }]) });
+            if (!ok) { layoutLetti = prima; showToast('Disposizione NON salvata: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); renderLettiAdmin(); return; }
+            if (create.length) cloudUpsertAppezzamenti(create);
+            try { localStorage.setItem('orto_layout_letti', JSON.stringify(nuovo)); archivioLocale.scrivi('orto_db_v21', JSON.stringify(ortoData)); } catch (e) {}
+            renderMappa(); renderLettiAdmin(); aggiornaDashboardAdmin();
+            showToast(msg, 'success');
+        }
+        function casellaLibera(id) { const c = ortoData[id]; return !c || (c.stato === 'vuoto' && !(c.piantePrenotate > 0)); }
+        window.layoutCambiaCaselle = function(lato, idx, delta) {
+            const nuovo = JSON.parse(JSON.stringify(layoutLetti));
+            const n = nuovo[lato][idx] + delta;
+            if (n < 1 || n > LETTERE_CASELLE.length) { showToast(n < 1 ? 'Un letto ha almeno 1 casella: per toglierlo usa «− Letto».' : 'Massimo ' + LETTERE_CASELLE.length + ' caselle per letto.', 'error'); return; }
+            const bed = lato + (idx + 1);
+            if (delta < 0) { const id = bed + LETTERE_CASELLE[n]; if (!casellaLibera(id)) { showToast('Prima svuota la casella ' + id + ' (tocca ✏️ → stato «Vuoto»).', 'error'); return; } }
+            nuovo[lato][idx] = n;
+            salvaLayoutLetti(nuovo, 'Letto ' + bed + ': ' + n + (n === 1 ? ' casella' : ' caselle'));
+        };
+        window.layoutAggiungiLetto = function(lato) {
+            const nuovo = JSON.parse(JSON.stringify(layoutLetti));
+            if (nuovo[lato].length >= LAYOUT_MAX_LETTI) { showToast('Massimo ' + LAYOUT_MAX_LETTI + ' letti per lato.', 'error'); return; }
+            nuovo[lato].push(3);
+            salvaLayoutLetti(nuovo, 'Aggiunto il letto ' + lato + nuovo[lato].length);
+        };
+        window.layoutTogliLetto = function(lato) {
+            const nuovo = JSON.parse(JSON.stringify(layoutLetti));
+            if (nuovo[lato].length <= 1) { showToast('Ogni lato ha almeno un letto.', 'error'); return; }
+            const bed = lato + nuovo[lato].length;
+            const piene = lettereLetto(bed).map(function(x) { return bed + x; }).filter(function(id) { return !casellaLibera(id); });
+            if (piene.length) { showToast('Prima svuota ' + piene.join(', ') + ' (tocca ✏️ → stato «Vuoto»).', 'error'); return; }
+            nuovo[lato].pop();
+            salvaLayoutLetti(nuovo, 'Tolto il letto ' + bed);
+        };
+        const STATI_LABEL = { disponibile: '🟢 Disponibile', in_maturazione: '🟡 In maturazione', prenotato: '🟠 Prenotato', vuoto: '⚪ Vuoto' };
+        function renderLettiAdmin() {
+            const box = document.getElementById('lp-layout');
+            if (!box) return;
+            const btn = 'w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-700 font-black text-lg';
+            box.innerHTML = [['L', 'Lato sinistro'], ['R', 'Lato destro']].map(function(x) {
+                const lato = x[0];
+                const righe = layoutLetti[lato].map(function(n, i) {
+                    const bed = lato + (i + 1);
+                    const caselle = lettereLetto(bed).map(function(l) {
+                        const c = ortoData[bed + l] || {};
+                        return '<button onclick="apriModalAdmin(\'' + bed + l + '\')" class="text-left px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm"><b>' + bed + l + '</b> ' + escapeHtml(c.prodotto || '—') + ' <span class="text-xs">' + (STATI_LABEL[c.stato] || '').split(' ')[0] + '</span> ✏️</button>';
+                    }).join('');
+                    return '<div class="border dark:border-slate-700 rounded-xl p-2 space-y-1"><div class="flex items-center justify-between gap-2"><span class="font-black">Letto ' + bed + '</span><span class="flex items-center gap-2"><button class="' + btn + '" aria-label="Togli una casella a ' + bed + '" onclick="layoutCambiaCaselle(\'' + lato + '\',' + i + ',-1)">−</button><span class="text-sm font-bold w-16 text-center">' + n + (n === 1 ? ' casella' : ' caselle') + '</span><button class="' + btn + '" aria-label="Aggiungi una casella a ' + bed + '" onclick="layoutCambiaCaselle(\'' + lato + '\',' + i + ',1)">+</button></span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-1">' + caselle + '</div></div>';
+                }).join('');
+                return '<div class="space-y-2"><h5 class="font-black text-lg">' + x[1] + ' (' + layoutLetti[lato].length + ' letti)</h5>' + righe + '<div class="flex gap-2"><button onclick="layoutAggiungiLetto(\'' + lato + '\')" class="flex-1 bg-emerald-600 text-white font-bold py-2 rounded-xl">+ Letto</button><button onclick="layoutTogliLetto(\'' + lato + '\')" class="flex-1 bg-slate-200 dark:bg-slate-700 font-bold py-2 rounded-xl">− Ultimo letto</button></div></div>';
+            }).join('');
+            renderPrezziAdmin();
+        }
+        window.renderLettiAdmin = renderLettiAdmin;
+        function renderPrezziAdmin() {
+            const bv = document.getElementById('lp-prezzi-verdure');
+            if (bv) {
+                const nomi = Object.keys(Object.assign({}, prezziVerdure, Object.keys(ortoData).reduce(function(a, k) { const n = (ortoData[k].prodotto || '').trim(); if (n) a[n] = 1; return a; }, {}))).sort(function(a, b) { return a.localeCompare(b, 'it'); });
+                bv.innerHTML = nomi.length ? nomi.map(function(n, i) {
+                    const v = prezzoKgVerdura(n);
+                    return '<label class="flex items-center justify-between gap-2"><span class="min-w-0 truncate">' + getEmoji(n) + ' ' + escapeHtml(n) + '</span><span class="flex items-center gap-1 shrink-0"><input type="text" inputmode="decimal" data-verdura="' + escapeAttr(n) + '" value="' + (v ? String(v).replace('.', ',') : '') + '" placeholder="da decidere" class="lp-pv w-28 text-right border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-2 py-1.5">€/kg</span></label>';
+                }).join('') : '<p class="text-slate-400">Nessuna verdura nei letti.</p>';
+            }
+            const bd = document.getElementById('lp-prezzi-dispensa');
+            if (bd) bd.innerHTML = Object.keys(PREZZI_DISPENSA).map(function(n) {
+                return '<label class="flex items-center justify-between gap-2"><span>' + escapeHtml(n) + '</span><span class="flex items-center gap-1"><input type="text" inputmode="decimal" data-disp="' + escapeAttr(n) + '" value="' + String(PREZZI_DISPENSA[n]).replace('.', ',') + '" class="lp-pd w-24 text-right border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-2 py-1.5">€</span></label>';
+            }).join('');
+        }
+        function leggiPrezzo(v) { const t2 = String(v || '').trim().replace(',', '.'); if (!t2) return null; const n = Math.round(parseFloat(t2) * 100) / 100; return isFinite(n) && n > 0 && n < 10000 ? n : NaN; }
+        window.salvaPrezziVerdure = async function() {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const nuovo = {}; let errore = '';
+            Array.prototype.forEach.call(document.querySelectorAll('.lp-pv'), function(el) { const v = leggiPrezzo(el.value); if (v === null) return; if (isNaN(v)) errore = el.getAttribute('data-verdura'); else nuovo[el.getAttribute('data-verdura')] = v; });
+            if (errore) { showToast('Prezzo non valido per ' + errore + ' (es. 7 o 6,50)', 'error'); return; }
+            const ok = await sb('orto_config?on_conflict=chiave', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ chiave: 'prezzi_verdure', valore: JSON.stringify(nuovo), updated_at: new Date().toISOString() }]) });
+            if (!ok) { showToast('Prezzi NON salvati: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); return; }
+            prezziVerdure = nuovo; renderHomeProducts(); renderPrezziAdmin();
+            showToast(Object.keys(nuovo).length ? 'Prezzi salvati: ora sono visibili sul sito' : 'Salvato: nessun prezzo pubblicato', 'success');
+        };
+        window.salvaPrezziDispensa = async function() {
+            if (!adminAccessToken) { showToast('Accedi come admin per salvare.', 'error'); return; }
+            const nuovo = {}; let errore = '';
+            Array.prototype.forEach.call(document.querySelectorAll('.lp-pd'), function(el) { const v = leggiPrezzo(el.value); if (v === null || isNaN(v)) errore = el.getAttribute('data-disp'); else nuovo[el.getAttribute('data-disp')] = v; });
+            if (errore) { showToast('Prezzo non valido per ' + errore, 'error'); return; }
+            const ok = await sb('orto_config?on_conflict=chiave', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ chiave: 'prezzi_dispensa', valore: JSON.stringify(nuovo), updated_at: new Date().toISOString() }]) });
+            if (!ok) { showToast('Prezzi NON salvati: ' + (sbUltimoErrore || 'cloud non raggiungibile'), 'error'); return; }
+            Object.keys(nuovo).forEach(function(k) { PREZZI_DISPENSA[k] = nuovo[k]; });
+            mostraPrezziDispensa(); updateCartUI(); renderPrezziAdmin();
+            showToast('Prezzi dispensa salvati', 'success');
+        };
 
         function aggiornaDashboardAdmin() {
             let libere = 0, prenotate = 0;

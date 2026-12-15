@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="QR dei letti — Al Bel Ort: genera, scarica e stampa i QR da mettere sui paletti dei 14 letti.">
+    <meta name="description" content="QR dei letti — Al Bel Ort: genera, scarica e stampa i QR da mettere sui paletti dei letti.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#56653a">
     <link rel="icon" type="image/png" sizes="32x32" href="/icona-al-bel-ort-32.png">
@@ -45,7 +45,7 @@
     <main class="max-w-5xl mx-auto px-4 py-6 space-y-5">
         <div id="login-box" class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 p-5 space-y-3 no-print">
             <p class="font-bold text-lg">🔑 Accesso admin</p>
-            <p class="text-slate-500 dark:text-slate-400 text-sm">Inserisci il PIN (lo stesso del pannello admin) per generare i QR dei 14 letti.</p>
+            <p class="text-slate-500 dark:text-slate-400 text-sm">Inserisci il PIN (lo stesso del pannello admin) per generare i QR dei letti.</p>
             <div class="flex gap-2">
                 <input type="password" id="admin-pin" placeholder="PIN" aria-label="PIN" onkeydown="if(event.key==='Enter')effettuaLoginQR()" class="flex-1 min-w-0 text-xl border dark:border-slate-600 dark:bg-slate-700 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500">
                 <button onclick="effettuaLoginQR()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md">Entra</button>
@@ -54,7 +54,7 @@
 
         <div id="contenuto" class="hidden space-y-5">
             <section class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 space-y-3 no-print">
-                <h1 class="text-2xl font-black text-emerald-700 dark:text-emerald-400">🔳 QR dei 14 letti</h1>
+                <h1 class="text-2xl font-black text-emerald-700 dark:text-emerald-400">🔳 QR dei letti</h1>
                 <p class="text-slate-600 dark:text-slate-300">Ogni QR apre la scheda del suo letto: il cliente vede cosa cresce e può ordinare su WhatsApp; con il PIN admin, dalla stessa pagina si modifica il contenuto del letto (dopo aver piantato, sradicato o raccolto).</p>
                 <div class="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-4 space-y-2">
                     <label for="base-url" class="block font-bold">Dominio usato nei QR</label>
@@ -77,7 +77,12 @@
     <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 bottom-6 z-50 px-5 py-3 rounded-2xl font-bold shadow-2xl text-white"></div>
 
     <script>
-        const LETTI = ['L1','L2','L3','L4','L5','L6','L7','R1','R2','R3','R4','R5','R6','R7'];
+        // Letti secondo la disposizione salvata dall'admin sul sito (stesso dominio); default 7+7.
+        const LETTI = (function() {
+            let lay = { L: [1,1,1,1,1,1,1], R: [1,1,1,1,1,1,1] };
+            try { const j = JSON.parse(localStorage.getItem('orto_layout_letti') || 'null'); if (j && Array.isArray(j.L) && Array.isArray(j.R)) lay = j; } catch (e) {}
+            return ['L', 'R'].reduce(function(a, k) { return a.concat(lay[k].map(function(_, i) { return k + (i + 1); })); }, []);
+        })();
         let isAdmin = false; try { isAdmin = sessionStorage.getItem('albelort_admin') === '1'; } catch (e) { /* archivio bloccato */ }
 
         function showToast(msg, ok) {
