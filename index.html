@@ -307,37 +307,45 @@
                     <button id="admin-change-btn" onclick="cambiaPasswordAdmin()" class="w-full bg-emerald-600 text-white text-xl px-6 py-3 rounded-2xl font-bold shadow-md disabled:opacity-50">Salva nuova password</button>
                 </div>
                 </div>
-                <div id="adm-sec-panoramica" class="sezione-adm space-y-6">
-                <div class="grid grid-cols-3 gap-4 text-center">
-                    <div class="bg-emerald-50 dark:bg-slate-700 p-4 rounded-2xl">
-                        <span class="block text-sm text-slate-400 font-bold" data-i18n="kpi_avail">Disponibili</span>
-                        <span id="kpi-libere" class="text-3xl font-black text-emerald-600">0</span>
-                    </div>
-                    <div class="bg-amber-50 dark:bg-slate-700 p-4 rounded-2xl">
-                        <span class="block text-sm text-slate-400 font-bold" data-i18n="kpi_booked">Prenotabili</span>
-                        <span id="kpi-prenotate" class="text-3xl font-black text-amber-600">0</span>
-                    </div>
-                    <div class="bg-blue-50 dark:bg-slate-700 p-4 rounded-2xl">
-                        <span class="block text-sm text-slate-400 font-bold" data-i18n="kpi_yield">Resa Stimata</span>
-                        <span id="kpi-resa" class="text-3xl font-black text-blue-600">0 kg</span>
+                <div id="adm-sec-panoramica" class="sezione-adm space-y-4">
+                <!-- Panoramica: le cose da sapere e da fare subito, ognuna porta alla sua scheda -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="mostraSezioneAdmin('vendite'); vaiAVendita()" class="flex flex-col items-center gap-1 bg-emerald-600 text-white font-bold py-3 rounded-2xl shadow text-base"><span class="text-2xl">💰</span>Vendita</button>
+                    <button onclick="mostraSezioneAdmin('spese'); vaiASpesa()" class="flex flex-col items-center gap-1 bg-emerald-600 text-white font-bold py-3 rounded-2xl shadow text-base"><span class="text-2xl">💸</span>Spesa</button>
+                    <button onclick="mostraSezioneAdmin('vendite'); apriMovimentoCassa('prelievo')" class="flex flex-col items-center gap-1 bg-emerald-600 text-white font-bold py-3 rounded-2xl shadow text-base"><span class="text-2xl">💶</span>Prelievo / versamento</button>
+                </div>
+                <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between items-center"><h4 class="font-black text-emerald-700 dark:text-emerald-400">💶 Soldi</h4><button onclick="mostraSezioneAdmin('vendite')" class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Cassa →</button></div>
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-emerald-50 dark:bg-slate-700 p-3 rounded-xl"><span class="block text-xs text-slate-400 font-bold">Contanti in cassa</span><span id="pan-contanti" class="text-2xl font-black text-emerald-600">…</span></div>
+                        <div class="bg-sky-50 dark:bg-slate-700 p-3 rounded-xl"><span class="block text-xs text-slate-400 font-bold">PayPal</span><span id="pan-paypal" class="text-2xl font-black text-sky-600">…</span></div>
+                        <div class="bg-slate-50 dark:bg-slate-700 p-3 rounded-xl"><span class="block text-xs text-slate-400 font-bold" id="pan-mese-lbl">Venduto questo mese</span><span id="pan-vendite-mese" class="text-xl font-black">…</span></div>
+                        <div class="bg-slate-50 dark:bg-slate-700 p-3 rounded-xl"><span class="block text-xs text-slate-400 font-bold">Speso questo mese</span><span id="pan-spese-mese" class="text-xl font-black">…</span></div>
                     </div>
                 </div>
-
-                <!-- Gestione Box Orto -->
-                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-2xl space-y-3 border dark:border-slate-600">
-                    <h4 class="font-black text-emerald-700 dark:text-emerald-400" data-i18n="box_edit_title">📦 Modifica Contenuto Box Orto</h4>
-                    <div>
-                        <label for="admin-box-content" class="block text-sm text-slate-400 font-bold mb-1" data-i18n="box_edit_label">Cosa contiene il box:</label>
+                <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between items-center"><h4 class="font-black text-emerald-700 dark:text-emerald-400">🤝 Chi deve a chi</h4><button onclick="mostraSezioneAdmin('debiti')" class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Debiti →</button></div>
+                    <div id="pan-soci" class="space-y-1 text-base font-bold">…</div>
+                    <p id="pan-debiti-az" class="text-sm text-slate-500 dark:text-slate-400"></p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between items-center"><h4 class="font-black text-emerald-700 dark:text-emerald-400">🎯 Lavori</h4><button onclick="mostraSezioneAdmin('mansionario')" class="text-sm font-bold text-emerald-700 dark:text-emerald-400">Tutti →</button></div>
+                    <p id="pan-riunione" class="text-base font-bold"></p>
+                    <div id="pan-lavori" class="space-y-1 text-base">…</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="mostraSezioneAdmin('ordini')" class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-2 text-left"><span class="block text-xs text-slate-400 font-bold">🧾 Ordini da preparare</span><span id="pan-ordini" class="text-2xl font-black">…</span></button>
+                    <button onclick="mostraMappa()" class="bg-white dark:bg-slate-800 border dark:border-slate-700 rounded-2xl p-4 space-y-2 text-left"><span class="block text-xs text-slate-400 font-bold">🌱 Orto: pronti / prenotabili</span><span class="text-2xl font-black"><span id="kpi-libere" class="text-emerald-600">0</span> / <span id="kpi-prenotate" class="text-amber-600">0</span></span></button>
+                </div>
+                <details class="bg-slate-50 dark:bg-slate-700/50 rounded-2xl border dark:border-slate-600">
+                    <summary class="cursor-pointer font-bold p-4">⚙️ Altro: contenuto box, export</summary>
+                    <div class="p-4 pt-0 space-y-3">
+                        <label for="admin-box-content" class="block text-sm text-slate-400 font-bold" data-i18n="box_edit_label">Cosa contiene il box:</label>
                         <input type="text" id="admin-box-content" class="w-full text-lg border dark:border-slate-600 dark:bg-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" value="Porri, Carote, Cipolle, Patate">
+                        <button onclick="salvaBoxOrto()" class="bg-emerald-600 text-white text-base font-bold px-4 py-2 rounded-xl shadow" data-i18n="box_save">Salva Contenuto Box</button>
+                        <button onclick="esportaCSV()" class="w-full bg-slate-100 dark:bg-slate-700 font-bold py-3 px-4 rounded-2xl text-left" data-i18n="export_csv">📥 Esporta Report CSV Orto</button>
                     </div>
-                    <button onclick="salvaBoxOrto()" class="bg-emerald-600 text-white text-base font-bold px-4 py-2 rounded-xl shadow" data-i18n="box_save">Salva Contenuto Box</button>
-                </div>
-
-                <div class="flex flex-col gap-3">
-                    <button onclick="esportaCSV()" class="bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-bold py-3 px-4 rounded-2xl text-left flex justify-between items-center">
-                        <span data-i18n="export_csv">📥 Esporta Report CSV Orto</span> <span class="text-slate-400">→</span>
-                    </button>
-                </div>
+                </details>
                 </div>
 
                 <div id="adm-sec-vendite" class="sezione-adm space-y-6 hidden">
@@ -3397,6 +3405,7 @@
             if (nome === 'future' && typeof caricaSpesePreviste === 'function') caricaSpesePreviste();
             if (nome === 'debiti' && typeof caricaDebitiCrediti === 'function') { caricaDebitiCrediti(); renderDebitiSoci(); }
             if (nome === 'piante' && typeof renderPiante === 'function') { renderPiante(); caricaTrattamenti(); }
+            if (nome === 'panoramica') { __panOrdiniTs = 0; renderPanoramica(); }
         };
 
         window.mostraHome = function(daHistory) {
@@ -5790,6 +5799,7 @@
             const pp = cassaDati.paypal && cassaDati.paypal.importo_cents != null ? cassaDati.paypal : { importo_cents: 0, aggiornato_il: '1970-01-01T00:00:00Z' };
             cassaPaypalCents = pp.importo_cents + venditeCents(pp, venditaPaypal) + movCents(pp, 'paypal');
             setText('cassa-paypal', euroDaCents(cassaPaypalCents));
+            try { if (document.getElementById('adm-sec-panoramica') && !document.getElementById('adm-sec-panoramica').classList.contains('hidden')) renderPanoramica(); } catch (e) {}
             try { renderSpesePreviste(); } catch (e) {}
             if (ri && ri.importo_cents != null) { setText('adm-ricavi', euroDaCents(ri.importo_cents + venditeCents(ri))); setText('adm-ricavi-nota', ''); }
             else { const nv = ri ? venditeCents(ri) : 0; setText('adm-ricavi', '???'); setText('adm-ricavi-nota', ((ri && ri.nota) || '') + (nv ? ' · +' + euroDaCents(nv) + ' da vendite' : '')); }
@@ -6942,16 +6952,58 @@
         }
 
         function aggiornaDashboardAdmin() {
-            let libere = 0, prenotate = 0, resaTotale = 0;
+            let libere = 0, prenotate = 0;
             for(let k in ortoData) {
                 if(ortoData[k].stato === 'disponibile') libere++;
                 else if (ortoData[k].stato === 'in_maturazione' && pianteLibere(k) > 0) prenotate++;
-                resaTotale += 1.5;
             }
-            document.getElementById('kpi-libere').innerText = libere;
+            setText('kpi-libere', libere);
             setText('kpi-prenotate', prenotate);
-            document.getElementById('kpi-resa').innerText = resaTotale.toFixed(1) + ' kg';
+            try { renderPanoramica(); } catch (e) {}
         }
+        // Panoramica admin: soldi, chi deve a chi, lavori in scadenza, ordini aperti.
+        let __panOrdiniTs = 0, __panCassaProvata = false, __panDebProvati = false;
+        async function renderPanoramica() {
+            if (!adminAccessToken || !document.getElementById('pan-soci')) return;
+            const mese = oggiLocaleISO().slice(0, 7);
+            const nomeMese = new Date().toLocaleDateString('it-IT', { month: 'long' });
+            setText('pan-mese-lbl', 'Venduto a ' + nomeMese);
+            setText('pan-contanti', cassaAttualeCents == null ? '…' : euroDaCents(cassaAttualeCents));
+            setText('pan-paypal', cassaPaypalCents == null ? '…' : euroDaCents(cassaPaypalCents));
+            const vm = (vendite || []).filter(function(v) { return String(v.data || '').slice(0, 7) === mese; }).reduce(function(a, v) { return a + Math.round((Number(v.totale) || (Number(v.quantita) || 0) * (Number(v.prezzo_unitario) || 0)) * 100); }, 0);
+            const sm = (spese || []).filter(function(x) { return String(x.data || '').slice(0, 7) === mese; }).reduce(function(a, x) { return a + (Number(x.importo_cents) || 0); }, 0);
+            setText('pan-vendite-mese', euroDaCents(vm));
+            setText('pan-spese-mese', euroDaCents(sm));
+            const soci = document.getElementById('pan-soci');
+            const deb = semplificaDebiti(calcolaSaldi(spese || [], rimborsi || [], MEMBRI_SPESE).saldi);
+            soci.innerHTML = deb.length ? deb.map(function(d) { return '<div>' + escapeHtml(d.da) + ' → ' + escapeHtml(d.a) + ': <span class="text-rose-600">' + escapeHtml(euro(d.importo_cents / 100)) + '</span></div>'; }).join('') : '<div class="text-emerald-600">Tutti in pari.</div>';
+            const aperti = (debitiCrediti || []).filter(function(r) { return r.tipo === 'debito' && !r.saldato; });
+            const totAp = aperti.reduce(function(a, r) { return a + (Number(r.importo_cents) || 0); }, 0);
+            setText('pan-debiti-az', aperti.length ? 'L\'orto deve ancora ' + euroDaCents(totAp) + ' a ' + aperti.length + (aperti.length === 1 ? ' fornitore' : ' fornitori') + '.' : '');
+            const fut = lavRiunioniFuture();
+            const prox = fut[0];
+            if (prox) {
+                const gg = Math.round((new Date(prox.data + 'T12:00:00') - new Date(oggiLocaleISO() + 'T12:00:00')) / 86400000);
+                setText('pan-riunione', '📅 ' + lavDataLunga(prox.data) + ' — ' + prox.nome + (gg === 0 ? ' (oggi)' : gg === 1 ? ' (domani)' : ' (tra ' + gg + ' giorni)'));
+            } else setText('pan-riunione', '📅 Nessuna riunione fissata');
+            const box = document.getElementById('pan-lavori');
+            if (lavLista) {
+                const daFare = lavLista.filter(function(x) { return !x.fatto && x.entro; }).sort(function(a, b) { return a.entro.localeCompare(b.entro); });
+                const vis = daFare.slice(0, 6);
+                box.innerHTML = vis.length ? vis.map(function(x) { return '<div>▫️ ' + escapeHtml(x.testo) + ' <span class="text-xs text-slate-400">entro ' + escapeHtml(lavDataLunga(x.entro)) + '</span></div>'; }).join('') + (daFare.length > vis.length ? '<div class="text-sm text-slate-400">…e altri ' + (daFare.length - vis.length) + '</div>' : '') : '<div class="text-emerald-600 font-bold">Niente in scadenza.</div>';
+            } else {
+                box.textContent = '…';
+                if (lavStato === 'non_caricato') { lavStato = 'caricamento'; Promise.all([caricaListaLavori(), caricaRiunioni()]).then(renderPanoramica, function() {}); }
+            }
+            if (!cassaCaricata && !__panCassaProvata) { __panCassaProvata = true; caricaCassa().then(renderPanoramica, function() {}); }
+            if (dcStato === 'non_caricato' && !__panDebProvati) { __panDebProvati = true; caricaDebitiCrediti().then(renderPanoramica, function() {}); }
+            if (Date.now() - __panOrdiniTs > 60000) {
+                __panOrdiniTs = Date.now();
+                const o = await sb('orto_ordini?select=stato&stato=neq.completato');
+                setText('pan-ordini', Array.isArray(o) ? String(o.length) : '—');
+            }
+        }
+        window.renderPanoramica = renderPanoramica;
 
         // (Rimosso il 14/10/2026: con i 14 letti fissi non si aggiungono piu' file.)
 
