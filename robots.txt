@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emanuelezanardo.github.io/sitemap.xml
+Sitemap: https://albelort.it/sitemap.xml

@@ -9,6 +9,6 @@
 
 ## Pagine
 
-- [Sito e ordini](https://emanuelezanardo.github.io/): prodotti disponibili e in arrivo, box verdura, dispensa, carrello con invio dell'ordine su WhatsApp
-- [Corsi sull'orto](https://emanuelezanardo.github.io/corsi.html): corsi online per coltivare un orto
-- [Sito per coltivatori](https://emanuelezanardo.github.io/per-coltivatori.html): sito pronto per piccoli produttori locali
+- [Sito e ordini](https://albelort.it/): prodotti disponibili e in arrivo, box verdura, dispensa, carrello con invio dell'ordine su WhatsApp
+- [Corsi sull'orto](https://albelort.it/corsi.html): corsi online per coltivare un orto
+- [Sito per coltivatori](https://albelort.it/per-coltivatori.html): sito pronto per piccoli produttori locali
